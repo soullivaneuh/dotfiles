@@ -36,15 +36,17 @@ sudo apt install --yes \
   ssh-audit \
   subversion \
   tmux \
+  unzip \
   vim \
   wget \
   zsh
 
 # GHQ
-wget -O ghq.zip https://github.com/x-motemen/ghq/releases/download/v1.4.2/ghq_linux_amd64.zip
-unzip -o ghq.zip
-sudo cp ./ghq_linux_amd64/ghq /usr/local/bin
-rm -rf ghq_linux_amd64 ghq.zip
+ghq_tmp="$(mktemp --directory)"
+wget --output-document "${ghq_tmp}/ghq.zip" https://github.com/x-motemen/ghq/releases/download/v1.12.0/ghq_linux_amd64.zip
+unzip -o "${ghq_tmp}/ghq.zip" -d "${ghq_tmp}"
+sudo install -m755 "${ghq_tmp}/ghq_linux_amd64/ghq" /usr/local/bin/ghq
+rm -rf "${ghq_tmp}"
 
 # Keybase
 curl --remote-name https://prerelease.keybase.io/keybase_amd64.deb
@@ -83,7 +85,7 @@ cd -
 sudo ln --force --symbolic /run/user/$(id -u)/keybase/kbfs /keybase || true
 
 # NVM
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.4/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 
 # RVM
 curl -sSL https://get.rvm.io | bash
