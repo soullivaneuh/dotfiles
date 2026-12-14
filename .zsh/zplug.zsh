@@ -5,7 +5,6 @@ zplug "robbyrussell/oh-my-zsh", use:"lib/*.zsh"
 zplug "~/.zsh", from:local, use:"*_*.zsh", defer:3
 
 zplug "b4b4r07/emoji-cli"
-zplug "jimeh/tmuxifier", as:command, use:"bin/*"
 zplug "junegunn/fzf", at:0.29.0, use:"shell/*.zsh", defer:2
 zplug "kubernetes/kompose", from:gh-r, as:command
 zplug "motemen/ghq", use:"zsh"

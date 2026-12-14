@@ -13,9 +13,6 @@
 /.config/regolith3/*
 !/.config/regolith3/i3
 !/.config/rofi/
-!/.config/terminator/
-!/.config/termite/
-!/.config/youtube-dl/
 !/.config/xfce4
 /.config/xfce4/*
 !/.config/xfce4/terminal
@@ -30,7 +27,6 @@
 /.gnupg/*
 !/.gnupg/gpg.conf
 !/.gnupg/gpg-agent.conf
-/.SpaceVim.d/.netrwhist
 /.vim/.netrwhist
 /.vim/autoload/plug.vim
 /.vim/plugged/
