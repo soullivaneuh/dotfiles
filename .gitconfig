@@ -61,7 +61,6 @@
 
 [gpg]
 	format = ssh
-	program = /usr/bin/gpg2
 
 [gpg "ssh"]
 	allowedSignersFile = ~/.gitconfig.d/allowed_signers
