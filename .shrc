@@ -1,7 +1,6 @@
 #!/usr/bin/env sh
 
 export GPG_TTY=$(tty)
-export RIPGREP_CONFIG_PATH=${HOME}/.ripgreprc
 
 # Shows a global state of the local git repository.
 # Useful for VScode project terminals.
