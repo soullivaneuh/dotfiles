@@ -1,4 +1,4 @@
-#!/bin/sh
+# shellcheck shell=bash
 # Global configuration and init.
 
 export PATH="${HOME}/bin:/usr/local/go/bin:${HOME}/.config/composer/vendor/bin:${PATH}"
