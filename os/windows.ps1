@@ -7,6 +7,20 @@ Set-StrictMode -Version latest
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Microsoft.PowerToys
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Microsoft.Sysinternals.ProcessMonitor
 
+## Development
+### Claude Code
+# @see https://code.claude.com/docs/en/setup
+irm https://claude.ai/install.ps1 | iex
+# The installer puts claude.exe in ~\.local\bin, which is not in the PATH by default.
+$localBin = Join-Path $env:USERPROFILE '.local\bin'
+$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+if (($userPath -split ';') -notcontains $localBin) {
+  [Environment]::SetEnvironmentVariable('Path', "$userPath;$localBin", 'User')
+}
+if (($env:Path -split ';') -notcontains $localBin) {
+  $env:Path = "$env:Path;$localBin"
+}
+
 ## Game platforms
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id EpicGames.EpicGamesLauncher
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Valve.Steam
