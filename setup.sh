@@ -98,6 +98,10 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.4/install.sh | bash
 # RVM
 curl -sSL https://get.rvm.io | bash
 
+# Claude Code
+# @see https://code.claude.com/docs/en/setup
+curl -fsSL https://claude.ai/install.sh | bash
+
 mkdir --parent --mode=700 "${HOME}/.ssh"
 
 DEPLOY="private/soullivaneuh/deploy"
