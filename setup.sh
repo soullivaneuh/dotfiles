@@ -27,7 +27,6 @@ sudo apt install --yes \
   gpg \
   htop \
   httpie \
-  hub \
   jq \
   make \
   net-tools \

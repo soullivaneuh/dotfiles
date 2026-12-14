@@ -30,8 +30,6 @@ if [[ -f ~/.profile.local ]]; then
   source ~/.profile.local
 fi
 
-eval "$(hub alias -s)"
-
 # Default numlock activation.
 if [[ -x "$(command -v numlockx)" ]]; then
   numlockx on
