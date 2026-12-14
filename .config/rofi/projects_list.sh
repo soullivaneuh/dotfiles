@@ -3,8 +3,7 @@
 list_file=${1}
 
 echo "Fetching GitHub projects..."
-hub api --paginate 'user/repos?per_page=100' \
-  | jq -r '.[].full_name' \
+gh api --paginate 'user/repos?per_page=100' --jq '.[].full_name' \
   | sed -e 's#^#github.com/#' \
   >> "${list_file}"
 
