@@ -1,5 +1,5 @@
 #!/bin/sh
-# Global configuration and init
+# Global configuration and init.
 
 export PATH="${HOME}/bin:/usr/local/go/bin:${HOME}/.config/composer/vendor/bin:${PATH}"
 
