@@ -66,6 +66,11 @@ sudo apt update
 sudo apt install --yes apt-transport-https ca-certificates curl software-properties-common
 sudo apt install docker-ce
 
+# Daemon settings shared with the dotfiles repo (requires `make deploy` first).
+sudo mkdir --parent /etc/docker
+sudo ln --symbolic --force "${HOME}/.docker/daemon.json" /etc/docker/daemon.json
+sudo systemctl restart docker
+
 sudo usermod --append --groups docker "$(whoami)"
 
 # Podman
