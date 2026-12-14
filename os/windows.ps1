@@ -20,6 +20,12 @@ if (($userPath -split ';') -notcontains $localBin) {
 if (($env:Path -split ';') -notcontains $localBin) {
   $env:Path = "$env:Path;$localBin"
 }
+# Share settings.json with the dotfiles repo (symlink needs Developer Mode or an elevated shell).
+$claudeDir = Join-Path $env:USERPROFILE '.claude'
+New-Item -ItemType Directory -Force -Path $claudeDir | Out-Null
+New-Item -ItemType SymbolicLink -Force `
+  -Path (Join-Path $claudeDir 'settings.json') `
+  -Target (Join-Path $PSScriptRoot '..\.claude\settings.json') | Out-Null
 
 ## Game platforms
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id EpicGames.EpicGamesLauncher
