@@ -8,7 +8,6 @@
 !/.config/oomox/
 /.config/oomox/*
 !/.config/oomox/colors/
-!/.config/polybar/
 !/.config/regolith3/
 /.config/regolith3/*
 !/.config/regolith3/i3
@@ -18,15 +17,8 @@
 !/.config/xfce4/terminal
 /.config/xfce4/terminal/*
 !/.config/xfce4/terminal/terminalrc
-/.docker/buildx/
-/.docker/config.json
-/.docker/machine/
-/.docker/.buildNodeID
-/.docker/.token_seed
-/.docker/.token_seed.lock
+/.docker/*
+!/.docker/daemon.json
 /.gnupg/*
 !/.gnupg/gpg.conf
 !/.gnupg/gpg-agent.conf
-/.vim/.netrwhist
-/.vim/autoload/plug.vim
-/.vim/plugged/
