@@ -1,7 +1,8 @@
 # shellcheck shell=bash
 # Global configuration and init.
 
-export PATH="${HOME}/bin:/usr/local/go/bin:${HOME}/.config/composer/vendor/bin:${PATH}"
+# PATH, see .pathrc
+[ -r "${HOME}/.pathrc" ] && . "${HOME}/.pathrc"
 
 export TERMINAL="alacritty"
 export EDITOR="vi"
@@ -41,16 +42,6 @@ if [[ -f ~/.screenlayout/default.sh ]]; then
 fi
 
 [ "$(tty)" = "/dev/tty1" ] && ! pgrep -x i3 >/dev/null && exec startx
-
-# Go path
-export GOPATH="$HOME/go"
-export PATH="$PATH:$GOPATH/bin"
-
-# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
-export PATH="$PATH:$HOME/.rvm/bin"
-
-# Another PATHS
-export PATH="$PATH:$HOME/.local/bin"
 
 [[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" # Load RVM into a shell session *as a function*
 
