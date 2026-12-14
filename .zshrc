@@ -6,7 +6,7 @@ mkdir --parent ${TMP_PATH}
 if [[ ! -f ${UPDATE_LOCK} ]]; then
   touch ${UPDATE_LOCK}
   echo "Update: Dotfiles"
-  cd ~/p/github.com/soullivaneuh/dotfiles && make update deploy && cd -
+  (cd ~/p/github.com/soullivaneuh/dotfiles && make update deploy)
 fi
 
 if [[ ! -a ~/.zplug ]]; then
