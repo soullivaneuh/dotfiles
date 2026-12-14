@@ -36,6 +36,7 @@ sudo apt install --yes \
   ssh-audit \
   subversion \
   tmux \
+  unzip \
   vim \
   wget \
   zsh
