@@ -7,8 +7,6 @@ ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=10'
 
 export EMOJI_CLI_KEYBIND="^e"
 
-export TMUXIFIER_LAYOUT_PATH="${HOME}/.tmuxifier/layouts"
-
 export ANDROID_HOME="${HOME}/Android/Sdk"
 
 export ZPLUG_THREADS=64
