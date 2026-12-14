@@ -33,8 +33,6 @@ fi
 
 zplug load ${LOAD_FLAGS}
 
-source ~/.alias
-
 eval "$(tmuxifier init -)"
 
 export NVM_DIR="$HOME/.nvm"
