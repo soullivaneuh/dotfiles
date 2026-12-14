@@ -1,5 +1,18 @@
 source ~/.shrc
 
+# Interactive settings, read by oh-my-zsh and the zplug plugins when they load.
+HYPHEN_INSENSITIVE="true"
+HIST_STAMPS="yyyy-mm-dd"
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=10'
+
+export EMOJI_CLI_KEYBIND="^e"
+
+export ZPLUG_THREADS=64
+
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_SAVE_NO_DUPS
+setopt HIST_REDUCE_BLANKS
+
 TMP_PATH=/tmp/${USER}/zsh
 UPDATE_LOCK=${TMP_PATH}/update.lock
 mkdir --parent ${TMP_PATH}

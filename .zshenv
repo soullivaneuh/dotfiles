@@ -1,14 +1,2 @@
 # PATH, see .pathrc
 [[ -r "${HOME}/.pathrc" ]] && source "${HOME}/.pathrc"
-
-HYPHEN_INSENSITIVE="true"
-HIST_STAMPS="yyyy-mm-dd"
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=10'
-
-export EMOJI_CLI_KEYBIND="^e"
-
-export ZPLUG_THREADS=64
-
-setopt HIST_IGNORE_ALL_DUPS
-setopt HIST_SAVE_NO_DUPS
-setopt HIST_REDUCE_BLANKS
