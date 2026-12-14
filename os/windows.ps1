@@ -8,6 +8,7 @@ winget install --disable-interactivity --accept-package-agreements --accept-sour
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Microsoft.Sysinternals.ProcessMonitor
 
 ## Development
+winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id GitHub.cli
 ### Claude Code
 # @see https://code.claude.com/docs/en/setup
 irm https://claude.ai/install.ps1 | iex

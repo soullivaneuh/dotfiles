@@ -21,6 +21,7 @@ sudo apt install --yes \
   curl \
   expect \
   fzf \
+  gh \
   git-extras \
   gnupg2 \
   gpg \
