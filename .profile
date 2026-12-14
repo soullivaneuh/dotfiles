@@ -11,6 +11,7 @@ export EDITOR="vi"
 export VISUAL="view"
 export FILE="ranger"
 export READER="zathura"
+export RIPGREP_CONFIG_PATH="${HOME}/.ripgreprc"
 
 export LESS="-R --no-init --quit-if-one-screen"
 # @see https://unix.stackexchange.com/a/501164/173927
