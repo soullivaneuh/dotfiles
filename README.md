@@ -4,18 +4,28 @@ Here is my personal dotfiles and a way to run one command installation.
 
 ## Installation
 
+Command line environment (Debian/Ubuntu, uses `apt`):
+
 ```
 git clone https://github.com/soullivaneuh/dotfiles.git ~/p/github.com/soullivaneuh/dotfiles
 cd ~/p/github.com/soullivaneuh/dotfiles
 sh setup.sh
 ```
 
-### Quick install (from Manjaro)
+### Linux desktop (Ubuntu)
 
-Recommended to get all the needed packages installed for a working desktop OS.
+Optional: Regolith (i3), fonts, terminals, Chrome, Docker and Podman.
 
 ```
-curl -L http://manjaro.sulli.cc | sh
+sh os/linux-desktop.sh
+```
+
+### Windows
+
+From a PowerShell session, install the applications (via `winget`) and Claude Code:
+
+```
+.\os\windows.ps1
 ```
 
 ### Manual
