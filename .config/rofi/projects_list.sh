@@ -8,7 +8,8 @@ gh api --paginate 'user/repos?per_page=100' --jq '.[].full_name' \
   >> "${list_file}"
 
 echo "Fetching GitLab projects..."
-LAB_CORE_HOST="https://gitlab.com" LAB_CORE_TOKEN=${GITLAB_TOKEN} lab project list --member --all \
+glab api --hostname gitlab.com --paginate 'projects?membership=true&per_page=100' \
+  | jq -r '.[].path_with_namespace' \
   | sed -e 's#^#gitlab.com/#' \
   >> "${list_file}"
 
