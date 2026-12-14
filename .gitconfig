@@ -1,7 +1,7 @@
 [user]
 	name = Sullivan S.
 	email = soullivaneuh@gmail.com
-	signingkey = FD4E6361
+	signingkey = ~/.ssh/id_ed25519.pub
 
 [alias]
 	amend = commit --amend
@@ -42,6 +42,7 @@
 [tag]
 	# @see https://stackoverflow.com/a/22634649/1731473
 	sort = -v:refname
+	gpgsign = true
 
 [credential]
 	helper = cache --timeout=3600
@@ -59,7 +60,11 @@
 	root = ~/p
 
 [gpg]
+	format = ssh
 	program = /usr/bin/gpg2
+
+[gpg "ssh"]
+	allowedSignersFile = ~/.gitconfig.d/allowed_signers
 
 [pull]
 	rebase = false
