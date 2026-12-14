@@ -1,3 +1,5 @@
+/.claude/*
+!/.claude/settings.json
 /.config/*
 !/.config/.gitkeep
 !/.config/dunst/
