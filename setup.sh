@@ -41,10 +41,11 @@ sudo apt install --yes \
   zsh
 
 # GHQ
-wget -O ghq.zip https://github.com/x-motemen/ghq/releases/download/v1.4.2/ghq_linux_amd64.zip
-unzip -o ghq.zip
-sudo cp ./ghq_linux_amd64/ghq /usr/local/bin
-rm -rf ghq_linux_amd64 ghq.zip
+ghq_tmp="$(mktemp --directory)"
+wget --output-document "${ghq_tmp}/ghq.zip" https://github.com/x-motemen/ghq/releases/download/v1.4.2/ghq_linux_amd64.zip
+unzip -o "${ghq_tmp}/ghq.zip" -d "${ghq_tmp}"
+sudo install -m755 "${ghq_tmp}/ghq_linux_amd64/ghq" /usr/local/bin/ghq
+rm -rf "${ghq_tmp}"
 
 # Keybase
 curl --remote-name https://prerelease.keybase.io/keybase_amd64.deb
