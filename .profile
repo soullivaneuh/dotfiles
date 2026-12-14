@@ -1,7 +1,32 @@
 # shellcheck shell=bash
 # Global configuration and init.
 
-export PATH="${HOME}/bin:/usr/local/go/bin:${HOME}/.config/composer/vendor/bin:${PATH}"
+# PATH: the only place where it is defined.
+# Read at session start, before any shell is chosen, so keep this block
+# POSIX-only. Entries already present are not added twice.
+path_prepend() { case ":${PATH}:" in *":$1:"*) ;; *) PATH="$1:${PATH}" ;; esac; }
+path_append() { case ":${PATH}:" in *":$1:"*) ;; *) PATH="${PATH}:$1" ;; esac; }
+
+export GOPATH="${HOME}/go"
+export BUN_INSTALL="${HOME}/.bun"
+export PNPM_HOME="${HOME}/.local/share/pnpm"
+
+# Prepended in reverse order: the last one has the highest priority.
+path_prepend "${HOME}/.cargo/bin"
+path_prepend "${HOME}/.gem/bin"
+path_prepend "${HOME}/.zsh/bin"
+path_prepend "${HOME}/.config/composer/vendor/bin"
+path_prepend "/usr/local/go/bin"
+path_prepend "${HOME}/bin"
+path_prepend "${BUN_INSTALL}/bin"
+path_prepend "${PNPM_HOME}"
+
+path_append "${GOPATH}/bin"
+path_append "${HOME}/.rvm/bin"
+path_append "${HOME}/.local/bin"
+
+unset -f path_prepend path_append
+export PATH
 
 export TERMINAL="alacritty"
 export EDITOR="vi"
@@ -41,16 +66,6 @@ if [[ -f ~/.screenlayout/default.sh ]]; then
 fi
 
 [ "$(tty)" = "/dev/tty1" ] && ! pgrep -x i3 >/dev/null && exec startx
-
-# Go path
-export GOPATH="$HOME/go"
-export PATH="$PATH:$GOPATH/bin"
-
-# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
-export PATH="$PATH:$HOME/.rvm/bin"
-
-# Another PATHS
-export PATH="$PATH:$HOME/.local/bin"
 
 [[ -s "$HOME/.rvm/scripts/rvm" ]] && source "$HOME/.rvm/scripts/rvm" # Load RVM into a shell session *as a function*
 
