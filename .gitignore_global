@@ -1,7 +1,8 @@
+**/.claude/settings.local.json
+*.phar
 .idea
 /.vscode/*
 !/.vscode/settings.json
-*.phar
 
 # TMP files #
 #############
