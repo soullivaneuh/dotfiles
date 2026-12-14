@@ -29,6 +29,7 @@
 /.docker/.token_seed.lock
 /.gnupg/*
 !/.gnupg/gpg.conf
+!/.gnupg/gpg-agent.conf
 /.SpaceVim.d/.netrwhist
 /.vim/.netrwhist
 /.vim/autoload/plug.vim
