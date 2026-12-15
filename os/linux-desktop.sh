@@ -17,6 +17,7 @@ sudo apt-get install --yes \
   papirus-icon-theme \
   polybar \
   rofi \
+  software-properties-common \
   xfce4-screenshooter \
   xfce4-terminal
 
@@ -26,9 +27,14 @@ sudo apt-get update
 sudo apt-get install --yes alacritty
 
 # Google Chrome
-sudo sh -c 'echo "deb [arch=amd64] https://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list'
-wget -O- https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo tee /etc/apt/trusted.gpg.d/linux_signing_key.pub
-sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 78BD65473CB3BD13
+chrome_tmp="$(mktemp --directory)"
+wget --quiet --output-document "${chrome_tmp}/linux_signing_key.pub" https://dl.google.com/linux/linux_signing_key.pub
+gpg --dearmor --output "${chrome_tmp}/google-chrome.gpg" "${chrome_tmp}/linux_signing_key.pub"
+sudo install --mode 0755 --directory /etc/apt/keyrings
+sudo install --mode 0644 "${chrome_tmp}/google-chrome.gpg" /etc/apt/keyrings/google-chrome.gpg
+rm -rf "${chrome_tmp}"
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main" | \
+sudo tee /etc/apt/sources.list.d/google-chrome.list > /dev/null
 sudo apt-get update
 sudo apt-get install --yes google-chrome-stable
 
@@ -57,13 +63,19 @@ sudo apt-get install --yes \
 # Docker
 # @see https://docs.docker.com/engine/install/ubuntu/
 for pkg in docker.io docker-doc docker-compose podman-docker containerd runc; do sudo apt-get remove $pkg; done
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
-sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu ${VERSION_CODENAME} stable"
-sudo mkdir -p /etc/apt/keyrings
-sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
-sudo chmod a+r /etc/apt/keyrings/docker.gpg
+sudo apt-get install --yes ca-certificates curl
+sudo install --mode 0755 --directory /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+sudo tee /etc/apt/sources.list.d/docker.sources > /dev/null <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: ${UBUNTU_CODENAME:-${VERSION_CODENAME}}
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
 sudo apt-get update
-sudo apt-get install --yes apt-transport-https ca-certificates curl software-properties-common
 sudo apt-get install docker-ce
 
 # Daemon settings shared with the dotfiles repo (requires `make deploy` first).
@@ -74,25 +86,8 @@ sudo systemctl restart docker
 sudo usermod --append --groups docker "$(whoami)"
 
 # Podman
-sudo mkdir -p /etc/apt/keyrings
-curl -fsSL https://download.opensuse.org/repositories/devel:kubic:libcontainers:unstable/Debian_Testing/Release.key \
-  | gpg --dearmor \
-  | sudo tee /etc/apt/keyrings/devel_kubic_libcontainers_unstable.gpg > /dev/null
-echo \
-  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/devel_kubic_libcontainers_unstable.gpg]\
-    https://download.opensuse.org/repositories/devel:kubic:libcontainers:unstable/Debian_Testing/ /" \
-  | sudo tee /etc/apt/sources.list.d/devel:kubic:libcontainers:unstable.list > /dev/null
-curl -fsSL https://download.opensuse.org/repositories/devel:kubic:libcontainers:unstable/Debian_Unstable/Release.key \
-  | gpg --dearmor \
-  | sudo tee /etc/apt/keyrings/devel_kubic_libcontainers_unstable.gpg > /dev/null
-echo \
-  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/devel_kubic_libcontainers_unstable.gpg]\
-    https://download.opensuse.org/repositories/devel:kubic:libcontainers:unstable/Debian_Unstable/ /" \
-  | sudo tee /etc/apt/sources.list.d/devel:kubic:libcontainers:unstable.list > /dev/null
-sudo apt-get update
-sudo apt-get --yes upgrade --with-new-pkgs
-sudo apt-get --yes install podman
-# Enable rootls podman socket
+sudo apt-get install --yes podman
+# Enable rootless podman socket
 systemctl --user enable --now podman.socket
 
 sudo systemctl enable docker.service
