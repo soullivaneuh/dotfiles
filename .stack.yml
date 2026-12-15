@@ -35,6 +35,12 @@ services:
     build: .services/home
     restart: always
 
+  favicon:
+    build: .services/favicon
+    restart: always
+    labels:
+      - traefik.enable=false
+
   whoami:
     image: traefik/whoami:v1.12.0
     restart: always
