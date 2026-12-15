@@ -4,6 +4,8 @@ services:
     ports:
       - "53:53"
       - "53:53/udp"
+    labels:
+      - traefik.enable=false
 
   router:
     build: .services/router
