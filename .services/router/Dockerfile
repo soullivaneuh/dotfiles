@@ -1,3 +1,3 @@
-FROM traefik:2.0
+FROM traefik:v3.8.2
 
 COPY rootfs /
