@@ -4,6 +4,7 @@ services:
     ports:
       - "53:53"
       - "53:53/udp"
+    restart: always
     labels:
       - traefik.enable=false
 
@@ -32,9 +33,11 @@ services:
 
   home:
     build: .services/home
+    restart: always
 
   whoami:
     image: traefik/whoami:v1.12.0
+    restart: always
 
 volumes:
   portainer: ~
