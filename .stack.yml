@@ -13,6 +13,9 @@ services:
       - "80:80"
       - "81:8080"
     restart: always
+    labels:
+      - traefik.http.routers.router.rule=Host(`router.localhost`)
+      - traefik.http.routers.router.service=api@internal
 
   portainer:
     image: portainer/portainer
