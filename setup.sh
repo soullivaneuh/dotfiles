@@ -56,25 +56,7 @@ rm -f keybase_amd64.deb
 git submodule init
 git submodule update
 git remote set-url origin git@github.com:soullivaneuh/dotfiles.git
-CONFIG_PATH="${HOME}/.config"
-if [ -d ${CONFIG_PATH} ]; then
-  mv ${CONFIG_PATH} ${CONFIG_PATH}.back
-fi
 make deploy init
-if [ -d ${CONFIG_PATH}.back ]; then
-  echo "Backup old .config directory files:"
-  for file in ${CONFIG_PATH}.back/*; do
-    basefile=$(basename $file)
-    echo -n "${basefile} => "
-    if [ -e ${CONFIG_PATH}/${basefile} ]; then
-      echo "[EXIST]"
-      continue
-    fi
-
-    cp --recursive $file ${CONFIG_PATH}
-    echo "[BACKUP]"
-  done
-fi
 keybase login soullivaneuh || true
 if [ -z $(gpg --fingerprint --with-colons | grep -o 04460CD228DF9E0D42F07643992EB6FAFD4E6361) ]; then
   keybase pgp export | gpg --import
