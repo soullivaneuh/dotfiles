@@ -2,17 +2,17 @@
 set -e
 . /etc/os-release
 
-sudo apt update
-sudo apt dist-upgrade --yes
+sudo apt-get update
+sudo apt-get dist-upgrade --yes
 # Programation languages
-sudo apt install --yes \
+sudo apt-get install --yes \
   php-cli \
   composer \
   golang-go \
   ruby \
   ruby-bundler
 # Utilities
-sudo apt install --yes \
+sudo apt-get install --yes \
   asciinema \
   atool \
   bfs \
@@ -50,7 +50,7 @@ rm -rf "${ghq_tmp}"
 
 # Keybase
 curl --remote-name https://prerelease.keybase.io/keybase_amd64.deb
-sudo apt install --yes ./keybase_amd64.deb
+sudo apt-get install --yes ./keybase_amd64.deb
 rm -f keybase_amd64.deb
 
 git submodule init
