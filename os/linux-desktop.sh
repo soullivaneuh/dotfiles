@@ -76,7 +76,7 @@ Architectures: $(dpkg --print-architecture)
 Signed-By: /etc/apt/keyrings/docker.asc
 EOF
 sudo apt-get update
-sudo apt-get install docker-ce
+sudo apt-get install --yes docker-ce
 
 # Daemon settings shared with the dotfiles repo (requires `make deploy` first).
 sudo mkdir --parent /etc/docker
