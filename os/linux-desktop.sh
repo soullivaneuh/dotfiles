@@ -92,7 +92,7 @@ echo \
 sudo apt-get update
 sudo apt-get --yes upgrade --with-new-pkgs
 sudo apt-get --yes install podman
-# Enable rootls podman socket
+# Enable rootless podman socket
 systemctl --user enable --now podman.socket
 
 sudo systemctl enable docker.service
