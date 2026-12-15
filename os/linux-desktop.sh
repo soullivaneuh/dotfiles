@@ -26,9 +26,14 @@ sudo apt-get update
 sudo apt-get install --yes alacritty
 
 # Google Chrome
-sudo sh -c 'echo "deb [arch=amd64] https://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list'
-wget -O- https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo tee /etc/apt/trusted.gpg.d/linux_signing_key.pub
-sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 78BD65473CB3BD13
+chrome_tmp="$(mktemp --directory)"
+wget --quiet --output-document "${chrome_tmp}/linux_signing_key.pub" https://dl.google.com/linux/linux_signing_key.pub
+gpg --dearmor --output "${chrome_tmp}/google-chrome.gpg" "${chrome_tmp}/linux_signing_key.pub"
+sudo install --mode 0755 --directory /etc/apt/keyrings
+sudo install --mode 0644 "${chrome_tmp}/google-chrome.gpg" /etc/apt/keyrings/google-chrome.gpg
+rm -rf "${chrome_tmp}"
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main" | \
+sudo tee /etc/apt/sources.list.d/google-chrome.list > /dev/null
 sudo apt-get update
 sudo apt-get install --yes google-chrome-stable
 
