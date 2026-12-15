@@ -1,6 +1,6 @@
 providers:
   docker:
-    defaultRule: "Host(`{{ trimPrefix `/` .Name }}.localhost`)"
+    defaultRule: "Host(`{{ with index .Labels \"com.docker.compose.service\" }}{{ . }}{{ else }}{{ trimPrefix `/` .Name }}{{ end }}.localhost`)"
 
 api:
   insecure: true

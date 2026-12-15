@@ -23,7 +23,7 @@ services:
       DOCKER_CLIENT_TIMEOUT: 60
     restart: always
     labels:
-      - traefik.http.services.portainer-desktop.loadbalancer.server.port=9000
+      - traefik.http.services.portainer.loadbalancer.server.port=9000
 
   home:
     build: .services/home
