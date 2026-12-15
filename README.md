@@ -12,6 +12,8 @@ cd ~/p/github.com/soullivaneuh/dotfiles
 sh setup.sh
 ```
 
+`setup.sh` is the entry point of the command line environment. Everything specific to a platform lives in `os/`.
+
 ### Linux desktop (Ubuntu)
 
 Optional: Regolith (i3), fonts, terminals, Chrome, Docker and Podman.
