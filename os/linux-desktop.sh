@@ -17,6 +17,7 @@ sudo apt-get install --yes \
   papirus-icon-theme \
   polybar \
   rofi \
+  software-properties-common \
   xfce4-screenshooter \
   xfce4-terminal
 
