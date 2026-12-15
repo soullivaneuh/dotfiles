@@ -1,6 +1,25 @@
 providers:
   docker:
-    defaultRule: "Host(`{{ with index .Labels \"com.docker.compose.service\" }}{{ . }}{{ else }}{{ trimPrefix `/` .Name }}{{ end }}.localhost`)"
+    # <service>.localhost for the base stack (compose project "desktop", see init.sh),
+    # <service>.<project>.localhost for the services of the other compose projects,
+    # <container>.localhost for the containers not started by compose.
+    # Folded scalar: the line breaks and the indentation end up in the rule, so
+    # every "{{-" and "-}}" strips the white space around the action.
+    defaultRule: >-
+      Host(`
+        {{- with index .Labels "com.docker.compose.service" -}}
+          {{ normalize . }}
+        {{- else -}}
+          {{ normalize (trimPrefix "/" .Name) }}
+        {{- end -}}
+        {{- with index .Labels "com.docker.compose.project" -}}
+          {{- if ne . "desktop" -}}
+            .{{ normalize . }}
+          {{- end -}}
+        {{- end -}}
+        .localhost
+        {{- /* strips the line break before the closing backtick */ -}}
+      `)
 
 api:
   insecure: true
