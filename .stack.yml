@@ -23,7 +23,7 @@ services:
   portainer:
     image: portainer/portainer-ce:2.45.5
     # Skip the admin account creation screen: the password is pre-set (local use only).
-    command: --admin-password-file /run/configs/portainer-admin-password
+    command: --admin-password-file /portainer-admin-password
     configs:
       - portainer-admin-password
     volumes:
