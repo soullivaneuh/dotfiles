@@ -134,11 +134,6 @@ h2 {
   list-style: none;
 }
 
-#hosts li {
-  padding: 0.6rem 0.9rem;
-  border: 1px solid var(--bg2);
-  border-radius: 0.4rem;
-}
 
 /* The main stack comes first and stands out: bigger title and entries, accent border
    (links stay on the page background: on --bg1 they would not reach the AA contrast). */
@@ -147,17 +142,23 @@ h2 {
   font-size: 1.5rem;
 }
 
-#hosts .group-main li {
-  padding: 0.8rem 1.1rem;
-  border-color: var(--orange);
-  border-left-width: 6px;
-  font-size: 1.1rem;
-}
-
+/* The link is the card: border and padding are on the link, so the whole card,
+   border included, is clickable. */
 #hosts a {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--bg2);
+  border-radius: 0.4rem;
+  text-decoration: none;
+}
+
+#hosts .group-main a {
+  padding: 0.8rem 1.1rem;
+  border-color: var(--orange);
+  border-left-width: 6px;
+  font-size: 1.1rem;
 }
 
 #hosts svg {
@@ -167,7 +168,8 @@ h2 {
   color: var(--fg3);
 }
 
-#hosts li:hover {
+#hosts a:hover,
+#hosts a:focus-visible {
   border-color: var(--blue);
 }
 
