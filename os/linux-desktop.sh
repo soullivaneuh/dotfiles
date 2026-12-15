@@ -62,7 +62,7 @@ sudo apt-get install --yes \
 
 # Docker
 # @see https://docs.docker.com/engine/install/ubuntu/
-for pkg in docker.io docker-doc docker-compose podman-docker containerd runc; do sudo apt-get remove $pkg; done
+for pkg in docker.io docker-doc docker-compose podman-docker containerd runc; do sudo apt-get remove --yes $pkg; done
 sudo apt-get install --yes ca-certificates curl
 sudo install --mode 0755 --directory /etc/apt/keyrings
 sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
@@ -76,7 +76,7 @@ Architectures: $(dpkg --print-architecture)
 Signed-By: /etc/apt/keyrings/docker.asc
 EOF
 sudo apt-get update
-sudo apt-get install docker-ce
+sudo apt-get install --yes docker-ce
 
 # Daemon settings shared with the dotfiles repo (requires `make deploy` first).
 sudo mkdir --parent /etc/docker
