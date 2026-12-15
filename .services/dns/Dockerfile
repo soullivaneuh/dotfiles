@@ -1,1 +1,1 @@
-FROM coredns/coredns:1.6.4
+FROM coredns/coredns:1.15.0
