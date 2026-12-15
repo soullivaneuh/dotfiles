@@ -1,5 +1,5 @@
 . {
   log
-  error
+  errors
   forward . 8.8.8.8 9.9.9.9
 }
