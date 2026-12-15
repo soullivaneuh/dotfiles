@@ -12,7 +12,7 @@
 # What is not configuration of the home directory.
 is_excluded() {
   case "$1" in
-    Makefile | README.md | deploy.sh | init.sh | setup.sh | gpg-trust.exp) return 0 ;;
+    Makefile | README.md | AGENTS.md | CLAUDE.md | deploy.sh | init.sh | setup.sh | gpg-trust.exp) return 0 ;;
     .gitignore | .gitmodules | .editorconfig) return 0 ;;
     .stack.yml | .services/* | os/*) return 0 ;;
   esac
