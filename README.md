@@ -30,15 +30,16 @@ From a PowerShell session, install the applications (via `winget`) and Claude Co
 .\os\windows.ps1
 ```
 
-### Manual
+## Update
 
-On your home directory (or anywhere else):
+On an already cloned repository, `make update` fetches the changes (`git pull --rebase`, submodules included) and `make deploy` links the dot files to the home directory:
 
 ```
-git clone git@github.com:Soullivaneuh/dotfiles.git
-cd dotfiles
-make install
+cd ~/p/github.com/soullivaneuh/dotfiles
+make update deploy
 ```
+
+`make update` stops if the working tree has local changes. The first interactive zsh shell after a reboot runs both commands by itself.
 
 For more information about the available commands:
 
