@@ -36,6 +36,14 @@ services:
     labels:
       - traefik.http.services.portainer.loadbalancer.server.port=9000
 
+  dozzle:
+    image: amir20/dozzle:v11.6.3
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      DOZZLE_NO_ANALYTICS: "true"
+    restart: always
+
   home:
     build: .services/home
     restart: always
