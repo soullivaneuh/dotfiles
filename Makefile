@@ -1,21 +1,15 @@
 # Source: https://github.com/b4b4r07/dotfiles/blob/master/Makefile
 
 DOTPATH    := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
-CANDIDATES := $(wildcard .??*)
-EXCLUSIONS := .DS_Store .editorconfig .git .gitmodules .gitignore .idea
-DOTFILES   := $(filter-out $(EXCLUSIONS), $(CANDIDATES))
 
 .DEFAULT_GOAL := help
 
 all:
 
-list: ## Show dot files in this repo
-	@$(foreach val, $(DOTFILES), /bin/ls -dF $(val);)
-
-deploy: ## Create symlink to home directory
+deploy: ## Link the dot files to the home directory, file by file
 	@echo '==> Start to deploy dotfiles to home directory.'
 	@echo ''
-	@$(foreach val, $(DOTFILES), ln -sfnv $(abspath $(val)) $(HOME)/$(val);)
+	@sh $(DOTPATH)/deploy.sh
 	cat `grep '#include' .Xresources | cut -d' ' -f2 | tr -d '"'` > $(HOME)/.Xdefaults
 	grep -v '#include' .Xresources >> $(HOME)/.Xdefaults
 
@@ -32,9 +26,9 @@ update: ## Fetch changes for this repo
 install: update deploy init ## Run make update, deploy, init
 	@exec $$SHELL
 
-clean: ## Remove the installed dot files
-	@echo 'Remove dot files from your home directory...'
-	@-$(foreach val, $(DOTFILES), rm -vrf $(HOME)/$(val);)
+clean: ## Remove the links to the dot files
+	@echo 'Remove dot files links from your home directory...'
+	@sh $(DOTPATH)/deploy.sh --clean
 
 help: ## Self-documented Makefile
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
