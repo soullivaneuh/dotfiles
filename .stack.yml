@@ -42,6 +42,9 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
       DOZZLE_NO_ANALYTICS: "true"
+      DOZZLE_DISABLE_SETUP_WIZARD: "true"
+      DOZZLE_ENABLE_ACTIONS: "true"
+      DOZZLE_ENABLE_SHELL: "true"
     restart: always
 
   home:
