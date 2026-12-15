@@ -84,6 +84,16 @@ fi
 cd -
 sudo ln --force --symbolic /run/user/$(id -u)/keybase/kbfs /keybase || true
 
+# zplug, loaded by .zshrc
+if [ ! -d "${HOME}/.zplug" ]; then
+  git clone https://github.com/zplug/zplug.git "${HOME}/.zplug"
+fi
+
+# tpm, the tmux plugin manager, run by .tmux.conf
+if [ ! -d "${HOME}/.tmux/plugins/tpm" ]; then
+  git clone https://github.com/tmux-plugins/tpm "${HOME}/.tmux/plugins/tpm"
+fi
+
 # NVM
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 
