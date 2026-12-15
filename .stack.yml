@@ -22,8 +22,9 @@ services:
 
   portainer:
     image: portainer/portainer-ce:2.45.5
-    # Skip the admin account creation screen: the password is pre-set (local use only).
-    command: --admin-password-file /portainer-admin-password
+    # Skip the setup screens: the admin password is pre-set (local use only) and
+    # the local Docker environment is created on first start.
+    command: --admin-password-file /portainer-admin-password --host unix:///var/run/docker.sock
     configs:
       - portainer-admin-password
     volumes:
