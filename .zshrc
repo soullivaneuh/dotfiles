@@ -22,29 +22,27 @@ if [[ ! -f ${UPDATE_LOCK} ]]; then
   (cd ~/p/github.com/soullivaneuh/dotfiles && make update deploy)
 fi
 
-if [[ ! -a ~/.zplug ]]; then
-  curl -sL --proto-redir -all,https https://raw.githubusercontent.com/zplug/installer/master/installer.zsh | zsh
-fi
-
-if [[ ! -a ~/.tmux/plugins/tpm ]]; then
-  mkdir --parent ~/.tmux/plugins
-  git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-fi
-
-export ZPLUG_LOADFILE=~/.zsh/zplug.zsh
-source ~/.zplug/init.zsh
-
+# zplug and tpm are installed by setup.sh.
 LOAD_FLAGS=""
-if ! zplug check --verbose; then
-  LOAD_FLAGS="--verbose"
-  zplug install
+if [[ -r ~/.zplug/init.zsh ]]; then
+  export ZPLUG_LOADFILE=~/.zsh/zplug.zsh
+  source ~/.zplug/init.zsh
+
+  if ! zplug check --verbose; then
+    LOAD_FLAGS="--verbose"
+    zplug install
+  fi
+else
+  echo "zplug is not installed: run setup.sh" >&2
 fi
 
 if [[ -f ~/.zshrc.local ]]; then
   source ~/.zshrc.local
 fi
 
-zplug load ${LOAD_FLAGS}
+if (( $+functions[zplug] )); then
+  zplug load ${LOAD_FLAGS}
+fi
 
 source ~/.alias
 
