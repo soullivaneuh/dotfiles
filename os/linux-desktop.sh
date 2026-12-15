@@ -2,9 +2,9 @@
 set -e
 . /etc/os-release
 
-sudo apt update
-sudo apt dist-upgrade --yes
-sudo apt install --yes \
+sudo apt-get update
+sudo apt-get dist-upgrade --yes
+sudo apt-get install --yes \
   fonts-firacode \
   fonts-font-awesome \
   fonts-hack \
@@ -22,15 +22,15 @@ sudo apt install --yes \
 
 # Alacritty
 sudo add-apt-repository ppa:aslatter/ppa -y
-sudo apt update
-sudo apt install --yes alacritty
+sudo apt-get update
+sudo apt-get install --yes alacritty
 
 # Google Chrome
 sudo sh -c 'echo "deb [arch=amd64] https://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list'
 wget -O- https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo tee /etc/apt/trusted.gpg.d/linux_signing_key.pub
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 78BD65473CB3BD13
-sudo apt update
-sudo apt install --yes google-chrome-stable
+sudo apt-get update
+sudo apt-get install --yes google-chrome-stable
 
 # Snap only packages.
 # And yes, we have to do this shitty commands chaining because
@@ -46,8 +46,8 @@ gpg --dearmor | sudo tee /usr/share/keyrings/regolith-archive-keyring.gpg > /dev
 echo deb "[arch=amd64 signed-by=/usr/share/keyrings/regolith-archive-keyring.gpg] \
 https://regolith-desktop.org/release-3_1-ubuntu-${VERSION_CODENAME}-amd64 ${VERSION_CODENAME} main" | \
 sudo tee /etc/apt/sources.list.d/regolith.list
-sudo apt update
-sudo apt install --yes \
+sudo apt-get update
+sudo apt-get install --yes \
   regolith-desktop \
   regolith-session-flashback \
   regolith-look-gruvbox \
@@ -56,15 +56,15 @@ sudo apt install --yes \
 
 # Docker
 # @see https://docs.docker.com/engine/install/ubuntu/
-for pkg in docker.io docker-doc docker-compose podman-docker containerd runc; do sudo apt remove $pkg; done
+for pkg in docker.io docker-doc docker-compose podman-docker containerd runc; do sudo apt-get remove $pkg; done
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu ${VERSION_CODENAME} stable"
 sudo mkdir -p /etc/apt/keyrings
 sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor --yes -o /etc/apt/keyrings/docker.gpg
 sudo chmod a+r /etc/apt/keyrings/docker.gpg
-sudo apt update
-sudo apt install --yes apt-transport-https ca-certificates curl software-properties-common
-sudo apt install docker-ce
+sudo apt-get update
+sudo apt-get install --yes apt-transport-https ca-certificates curl software-properties-common
+sudo apt-get install docker-ce
 
 # Daemon settings shared with the dotfiles repo (requires `make deploy` first).
 sudo mkdir --parent /etc/docker
@@ -89,9 +89,9 @@ echo \
   "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/devel_kubic_libcontainers_unstable.gpg]\
     https://download.opensuse.org/repositories/devel:kubic:libcontainers:unstable/Debian_Unstable/ /" \
   | sudo tee /etc/apt/sources.list.d/devel:kubic:libcontainers:unstable.list > /dev/null
-sudo apt update
-sudo apt -y upgrade
-sudo apt -y install podman
+sudo apt-get update
+sudo apt-get --yes upgrade --with-new-pkgs
+sudo apt-get --yes install podman
 # Enable rootls podman socket
 systemctl --user enable --now podman.socket
 
