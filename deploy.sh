@@ -13,7 +13,7 @@
 is_excluded() {
   case "$1" in
     Makefile | README.md | deploy.sh | init.sh | setup.sh | gpg-trust.exp) return 0 ;;
-    .gitignore | .gitmodules | .editorconfig | .config/.gitkeep) return 0 ;;
+    .gitmodules | .editorconfig) return 0 ;;
     .stack.yml | .services/* | os/*) return 0 ;;
   esac
   return 1
