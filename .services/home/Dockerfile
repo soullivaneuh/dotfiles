@@ -1,2 +1,2 @@
-FROM nginx:1.17-alpine
+FROM nginx:1.30.9-alpine
 ADD rootfs /
