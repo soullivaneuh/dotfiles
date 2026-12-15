@@ -1,0 +1,166 @@
+/*
+ * Gruvbox palette, https://github.com/morhetz/gruvbox#palette
+ * light-dark(light value, dark value): the light theme has light backgrounds,
+ * dark text and faded accents, the dark theme dark backgrounds, light text and
+ * bright accents. Hex values from colors/gruvbox.vim of the Gruvbox repository.
+ *
+ * color-scheme decides which value is used: "light dark" follows the system
+ * (the default, "System"), data-theme forces one of them (see theme.js).
+ */
+
+:root {
+  color-scheme: light dark;
+  --bg0: light-dark(#fbf1c7, #282828);
+  --bg1: light-dark(#ebdbb2, #3c3836);
+  --bg2: light-dark(#d5c4a1, #504945);
+  --fg0: light-dark(#282828, #fbf1c7);
+  --fg1: light-dark(#3c3836, #ebdbb2);
+  --fg3: light-dark(#665c54, #bdae93);
+  --yellow: light-dark(#b57614, #fabd2f);
+  --blue: light-dark(#076678, #83a598);
+  --purple: light-dark(#8f3f71, #d3869b);
+  --orange: light-dark(#af3a03, #fe8019);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg0);
+  color: var(--fg1);
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0;
+  color: var(--orange);
+  font-size: 1.75rem;
+}
+
+.switcher {
+  display: inline-flex;
+}
+
+.switcher button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--bg2);
+  background: var(--bg1);
+  color: var(--fg0);
+  font: inherit;
+  cursor: pointer;
+}
+
+.switcher svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.switcher button + button {
+  margin-left: -1px;
+}
+
+.switcher button:first-child {
+  border-radius: 0.4rem 0 0 0.4rem;
+}
+
+.switcher button:last-child {
+  border-radius: 0 0.4rem 0.4rem 0;
+}
+
+.switcher button:hover {
+  border-color: var(--yellow);
+  position: relative;
+}
+
+.switcher button[aria-pressed="true"] {
+  border-color: var(--yellow);
+  background: var(--bg2);
+  position: relative;
+}
+
+.switcher button:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+  position: relative;
+}
+
+.hint {
+  margin: 0.25rem 0 1.5rem;
+  color: var(--fg3);
+}
+
+h2 {
+  margin: 2rem 0 0.75rem;
+  color: var(--purple);
+  font-size: 1.15rem;
+}
+
+#hosts {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#hosts li {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--bg2);
+  border-radius: 0.4rem;
+}
+
+#hosts a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#hosts svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--fg3);
+}
+
+#hosts li:hover {
+  border-color: var(--blue);
+}
+
+a {
+  color: var(--blue);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+#hosts-status {
+  margin: 0;
+  color: var(--fg3);
+}
