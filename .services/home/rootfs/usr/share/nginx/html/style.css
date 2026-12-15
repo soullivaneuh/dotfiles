@@ -161,11 +161,37 @@ h2 {
   font-size: 1.1rem;
 }
 
-#hosts svg {
+/* The globe, replaced by the favicon of the host once it has loaded. */
+#hosts .icon {
+  position: relative;
   flex: none;
   width: 1.25rem;
   height: 1.25rem;
+}
+
+#hosts .icon svg,
+#hosts .icon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#hosts svg {
   color: var(--fg3);
+}
+
+#hosts .icon img {
+  object-fit: contain;
+  opacity: 0;
+}
+
+#hosts .icon.loaded img {
+  opacity: 1;
+}
+
+#hosts .icon.loaded svg {
+  visibility: hidden;
 }
 
 #hosts a:hover,

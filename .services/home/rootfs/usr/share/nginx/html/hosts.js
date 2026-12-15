@@ -284,6 +284,23 @@ if (typeof document !== 'undefined') {
       status.hidden = !message;
     }
 
+    // The globe stands for the host until its favicon (resolved by the favicon service, behind
+    // /favicon) has loaded: the image is lazy loaded and stays hidden if the host has none.
+    function icon(host) {
+      var box = document.createElement('span');
+      var image = document.createElement('img');
+      box.className = 'icon';
+      box.appendChild(document.getElementById('host-icon').content.cloneNode(true));
+      image.alt = '';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.addEventListener('load', function () { box.classList.add('loaded'); });
+      image.addEventListener('error', function () { image.remove(); });
+      image.src = '/favicon?host=' + encodeURIComponent(host);
+      box.appendChild(image);
+      return box;
+    }
+
     function render(hosts) {
       container.textContent = '';
       groupHosts(hosts).forEach(function (group) {
@@ -296,7 +313,7 @@ if (typeof document !== 'undefined') {
           var item = document.createElement('li');
           var link = document.createElement('a');
           link.href = location.protocol + '//' + host + port + '/';
-          link.appendChild(document.getElementById('host-icon').content.cloneNode(true));
+          link.appendChild(icon(host));
           link.appendChild(document.createTextNode(host));
           item.appendChild(link);
           list.appendChild(item);
