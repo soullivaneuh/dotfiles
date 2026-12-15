@@ -115,13 +115,18 @@ h1 {
   color: var(--fg3);
 }
 
+#hosts {
+  display: grid;
+  gap: 2rem;
+}
+
 h2 {
-  margin: 2rem 0 0.75rem;
+  margin: 0 0 0.75rem;
   color: var(--purple);
   font-size: 1.15rem;
 }
 
-#hosts {
+#hosts ul {
   display: grid;
   gap: 0.5rem;
   margin: 0;
@@ -133,6 +138,20 @@ h2 {
   padding: 0.6rem 0.9rem;
   border: 1px solid var(--bg2);
   border-radius: 0.4rem;
+}
+
+/* The main stack comes first and stands out: bigger title and entries, accent border
+   (links stay on the page background: on --bg1 they would not reach the AA contrast). */
+.group-main h2 {
+  color: var(--orange);
+  font-size: 1.5rem;
+}
+
+#hosts .group-main li {
+  padding: 0.8rem 1.1rem;
+  border-color: var(--orange);
+  border-left-width: 6px;
+  font-size: 1.1rem;
 }
 
 #hosts a {

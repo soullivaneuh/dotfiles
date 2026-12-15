@@ -5,6 +5,9 @@
 
 var HOSTNAME = /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/;
 var IDENTIFIER = /[A-Za-z_][A-Za-z0-9_]*/y;
+var SUFFIX = '.localhost';
+// <container>.c.localhost: a container that was not started by compose (see traefik.yml).
+var CONTAINERS = 'c';
 var PER_PAGE = 100;
 var MAX_PAGES = 50;
 
@@ -194,6 +197,48 @@ function hostsFromRouters(routers) {
   return Object.keys(seen).sort();
 }
 
+// Groups the hosts per compose project, from the host format of the default
+// rule of Traefik (see traefik.yml): <service>.localhost for the main stack,
+// <service>.<project>.localhost for the other projects. The main stack comes
+// first, then the projects by name, then the containers that were not started by
+// compose, <container>.c.localhost, then the hosts out of that format (other
+// domains, malformed names and, as the rule of Traefik never makes them, more
+// than two labels before the suffix: a custom rule).
+function groupHosts(hosts) {
+  var main = [];
+  var others = [];
+  var projects = Object.create(null);
+  hosts.forEach(function (host) {
+    var labels = host.slice(-SUFFIX.length) === SUFFIX ? host.slice(0, -SUFFIX.length).split('.') : [];
+    if (labels.length === 0 || labels.indexOf('') >= 0) {
+      others.push(host);
+    } else if (labels.length > 2) {
+      others.push(host);
+    } else if (labels.length === 1) {
+      main.push(host);
+    } else {
+      var project = labels[labels.length - 1];
+      projects[project] = (projects[project] || []).concat(host);
+    }
+  });
+  var groups = [];
+  if (main.length > 0) {
+    groups.push({ type: 'main', title: 'Main stack', hosts: main });
+  }
+  Object.keys(projects).sort().forEach(function (project) {
+    if (project !== CONTAINERS) {
+      groups.push({ type: 'project', title: 'Project: ' + project, hosts: projects[project] });
+    }
+  });
+  if (projects[CONTAINERS] !== undefined) {
+    groups.push({ type: 'containers', title: 'Containers', hosts: projects[CONTAINERS] });
+  }
+  if (others.length > 0) {
+    groups.push({ type: 'other', title: 'Other hosts', hosts: others });
+  }
+  return groups;
+}
+
 // All the routers of the API, page after page: it answers with 100 routers at
 // most, and X-Next-Page holds the number of the next page (1 on the last one).
 // An error is better than a partial list when there are too many pages.
@@ -224,12 +269,12 @@ function fetchRouters(fetchFn) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { hostsFromRouters: hostsFromRouters, hostsOfRule: hostsOfRule, fetchRouters: fetchRouters };
+  module.exports = { hostsFromRouters: hostsFromRouters, hostsOfRule: hostsOfRule, groupHosts: groupHosts, fetchRouters: fetchRouters };
 }
 
 if (typeof document !== 'undefined') {
   (function () {
-    var list = document.getElementById('hosts');
+    var container = document.getElementById('hosts');
     var status = document.getElementById('hosts-status');
     // Links keep the scheme and the port of the current page.
     var port = location.port ? ':' + location.port : '';
@@ -240,15 +285,25 @@ if (typeof document !== 'undefined') {
     }
 
     function render(hosts) {
-      list.textContent = '';
-      hosts.forEach(function (host) {
-        var item = document.createElement('li');
-        var link = document.createElement('a');
-        link.href = location.protocol + '//' + host + port + '/';
-        link.appendChild(document.getElementById('host-icon').content.cloneNode(true));
-        link.appendChild(document.createTextNode(host));
-        item.appendChild(link);
-        list.appendChild(item);
+      container.textContent = '';
+      groupHosts(hosts).forEach(function (group) {
+        var section = document.createElement('section');
+        var title = document.createElement('h2');
+        var list = document.createElement('ul');
+        section.className = 'group group-' + group.type;
+        title.textContent = group.title;
+        group.hosts.forEach(function (host) {
+          var item = document.createElement('li');
+          var link = document.createElement('a');
+          link.href = location.protocol + '//' + host + port + '/';
+          link.appendChild(document.getElementById('host-icon').content.cloneNode(true));
+          link.appendChild(document.createTextNode(host));
+          item.appendChild(link);
+          list.appendChild(item);
+        });
+        section.appendChild(title);
+        section.appendChild(list);
+        container.appendChild(section);
       });
       show(hosts.length ? '' : 'No HTTP host exposed by Traefik.');
     }
