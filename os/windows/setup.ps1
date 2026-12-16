@@ -24,9 +24,13 @@ if (($env:Path -split ';') -notcontains $localBin) {
 # Share settings.json with the dotfiles repo (symlink needs Developer Mode or an elevated shell).
 $claudeDir = Join-Path $env:USERPROFILE '.claude'
 New-Item -ItemType Directory -Force -Path $claudeDir | Out-Null
+$claudeSettings = Join-Path $PSScriptRoot '..\..\.claude\settings.json'
 New-Item -ItemType SymbolicLink -Force `
   -Path (Join-Path $claudeDir 'settings.json') `
-  -Target (Join-Path $PSScriptRoot '..\..\.claude\settings.json') | Out-Null
+  -Target $claudeSettings | Out-Null
+# Read-only, like deploy.sh does: Claude Code then cannot rewrite the repository when a setting is
+# changed from its interface (the change only lasts for the session).
+Set-ItemProperty -Path $claudeSettings -Name IsReadOnly -Value $true
 
 ## Windows Terminal (WSL terminal), configuration shared with the dotfiles repo
 # Gruvbox dark scheme included: Windows Terminal has no built-in Gruvbox.
