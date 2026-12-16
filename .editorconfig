@@ -25,6 +25,10 @@ indent_size = 4
 [{.gitconfig,Caddyfile,Makefile}]
 indent_style = tab
 
+# Written by Windows Terminal itself, which keeps its own formatting (4 spaces, braces on their own line): do not reformat.
+[os/windows/terminal/settings.json]
+indent_size = 4
+
 # Generated files
 [{.checkov.baseline,bun.lockb}]
 charset = unset
