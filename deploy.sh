@@ -5,13 +5,13 @@
 #   deploy.sh --clean  remove the links created by this script
 #
 # The files are the ones tracked by git in the home trees of this repository
-# (home/linux), so the directories of the home directory (~/.config, ~/.gnupg...)
+# (home/common, home/linux), so the directories of the home directory (~/.config, ~/.gnupg...)
 # stay real directories: the state of the applications never ends up in this
 # repository. A submodule is linked as a whole directory. The path of a file in
 # the repository is its path in the home directory, below home/<environment>/.
 
 # The home trees to deploy, in this order.
-HOME_TREES="home/linux"
+HOME_TREES="home/common home/linux"
 
 DOTPATH="$(cd "$(dirname "$0")" && pwd -P)"
 failures=0
@@ -121,6 +121,13 @@ esac
 list="$(mktemp)" || exit 1
 trap 'rm -f "${list}"' EXIT
 list_files > "${list}"
+
+# A path present in several trees would be linked to the last one: refuse it (not when cleaning, which must stay possible).
+duplicates="$(while IFS= read -r repo; do home_path "${repo}"; done < "${list}" | sort | uniq -d)"
+if [ -n "${duplicates}" ] && [ "${action}" = link ]; then
+  printf 'deploy: present in several home trees:\n%s\n' "${duplicates}" >&2
+  exit 1
+fi
 
 while IFS= read -r path; do
   "${action}" "${path}"

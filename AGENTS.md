@@ -17,8 +17,8 @@ Personal dotfiles for a Debian/Ubuntu machine (also WSL), cloned at `~/p/github.
 ## Architecture
 
 ### Deployment (`deploy.sh`)
-The repository holds one home tree per environment under `home/` (`home/linux` today). The path of a file below `home/<environment>/` is its path in `$HOME`. Links are made **file by file** for every tracked path of the trees listed in `HOME_TREES` (`deploy.sh`), so `~/.config`, `~/.gnupg`, etc. stay real directories and app state never lands in the repo. A submodule is linked as a whole directory. Consequences when adding files:
-- A new tracked file below `home/linux/` is linked on the next `make deploy`. What is outside `home/` (Makefile, README, AGENTS.md, CLAUDE.md, the scripts, `.stack.yml`, `.services/`, `os/`, `.gitignore`, `.gitmodules`, `.editorconfig`) is never deployed.
+The repository holds one home tree per environment under `home/`: `home/common` (shared by Linux/WSL and Windows, e.g. `.claude`) and `home/linux`. The path of a file below `home/<environment>/` is its path in `$HOME`; the same path in two trees makes `deploy.sh` fail. Links are made **file by file** for every tracked path of the trees listed in `HOME_TREES` (`deploy.sh`), so `~/.config`, `~/.gnupg`, etc. stay real directories and app state never lands in the repo. A submodule is linked as a whole directory. Consequences when adding files:
+- A new tracked file below `home/common/` or `home/linux/` is linked on the next `make deploy`. What is outside `home/` (Makefile, README, AGENTS.md, CLAUDE.md, the scripts, `.stack.yml`, `.services/`, `os/`, `.gitignore`, `.gitmodules`, `.editorconfig`) is never deployed.
 - An existing real file in `$HOME` is moved to `<file>.back`; links pointing into the repo whose target vanished are removed.
 - Only tracked files are deployed, so a new file must be `git add`ed before `make deploy` picks it up.
 
