@@ -1,6 +1,6 @@
 [submodule ".gruvbox-contrib"]
-	path = .gruvbox-contrib
+	path = home/linux/.gruvbox-contrib
 	url = https://github.com/morhetz/gruvbox-contrib.git
 [submodule ".vendor/gruvbox-rofi"]
-	path = .vendor/gruvbox-rofi
+	path = home/linux/.vendor/gruvbox-rofi
 	url = https://github.com/bardisty/gruvbox-rofi.git

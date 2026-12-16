@@ -5,7 +5,7 @@ DOTPATH="${DOTPATH:-$(cd "$(dirname "$0")" && pwd)}"
 
 # @see https://github.com/morhetz/gruvbox-contrib/tree/master/xfce4-terminal
 mkdir --parent ${HOME}/.local/share/xfce4/terminal/colorschemes
-ln --symbolic --force "${DOTPATH}"/.gruvbox-contrib/xfce4-terminal/*.theme \
+ln --symbolic --force "${DOTPATH}"/home/linux/.gruvbox-contrib/xfce4-terminal/*.theme \
     ${HOME}/.local/share/xfce4/terminal/colorschemes/
 
 if ! docker compose version >/dev/null 2>&1; then
