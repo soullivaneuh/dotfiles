@@ -19,6 +19,17 @@ is_excluded() {
   return 1
 }
 
+# Files an application rewrites through its link when the user changes a setting
+# from its interface (Claude Code does so for ~/.claude/settings.json). They are
+# made read-only, so that the repository does not drift: the change is then only
+# valid for the current session of the application.
+is_readonly() {
+  case "$1" in
+    .claude/settings.json) return 0 ;;
+  esac
+  return 1
+}
+
 DOTPATH="$(cd "$(dirname "$0")" && pwd -P)"
 failures=0
 
@@ -121,6 +132,9 @@ list_files > "${list}"
 
 while IFS= read -r path; do
   "${action}" "${path}"
+  if [ "${action}" = link ] && is_readonly "${path}"; then
+    chmod a-w "${DOTPATH}/${path}" || warn "cannot make ${path} read-only"
+  fi
 done < "${list}"
 
 remove_dangling

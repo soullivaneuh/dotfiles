@@ -20,6 +20,7 @@ Personal dotfiles for a Debian/Ubuntu machine (also WSL), cloned at `~/p/github.
 Links are made **file by file** for every path from `git ls-files`, so `~/.config`, `~/.gnupg`, etc. stay real directories and app state never lands in the repo. A submodule is linked as a whole directory. Consequences when adding files:
 - A new tracked file is linked on the next `make deploy`; a file that is not meant for `$HOME` must be added to `is_excluded()` in `deploy.sh` (already excluded: Makefile, README, AGENTS.md, CLAUDE.md, the scripts, `.stack.yml`, `.services/*`, `os/*`, `.gitignore`, `.gitmodules`, `.editorconfig`).
 - An existing real file in `$HOME` is moved to `<file>.back`; links pointing into the repo whose target vanished are removed.
+- A file listed in `is_readonly()` (`.claude/settings.json`) is made read-only after linking, so that Claude Code cannot rewrite the repository when a setting is changed from its interface: the change then only lasts for the session. Edit it with `chmod u+w` first (the next `make deploy` locks it again).
 - Only tracked files are deployed, so a new file must be `git add`ed before `make deploy` picks it up.
 
 ### Shell startup chain
