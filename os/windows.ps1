@@ -92,6 +92,17 @@ winget install --disable-interactivity --accept-package-agreements --accept-sour
 
 ## Web browsers
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Google.Chrome
+### Chrome: Gruvbox theme
+# Installed by a policy (the user part of the registry, no admin needed): Chrome fetches the theme "gruvbox theme" from the
+# Chrome Web Store and applies it. normal_installed keeps it removable (force_installed would lock the theme).
+# Chrome then shows "managed by your organization" in its menu. Check chrome://policy: when it does not list this policy
+# (a Chrome managed by a company can ignore it), install the theme by hand:
+# https://chromewebstore.google.com/detail/gruvbox-theme/ihennfdbghdiflogeancnalflhgmanop
+$chromeThemeId = 'ihennfdbghdiflogeancnalflhgmanop'
+$chromePolicies = 'HKCU:\Software\Policies\Google\Chrome'
+if (-not (Test-Path -LiteralPath $chromePolicies)) { New-Item -Path $chromePolicies -Force | Out-Null }
+$chromeExtensionSettings = @{ $chromeThemeId = @{ installation_mode = 'normal_installed'; update_url = 'https://clients2.google.com/service/update2/crx' } }
+Set-ItemProperty -LiteralPath $chromePolicies -Name ExtensionSettings -Type String -Value (ConvertTo-Json $chromeExtensionSettings -Compress)
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Mozilla.Firefox
 ### Firefox: Gruvbox theme
 # Installed by a policy (the user part of the registry, no admin needed): Firefox fetches the theme "Gruvbox Dark Theme"
