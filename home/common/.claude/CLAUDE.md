@@ -21,7 +21,7 @@ When the user says "merge" (about a PR), do all of these, in order:
 
 ## Opening a URL in the browser
 
-Open every pull request you create in the user's browser **exactly once**, and still give the link in the reply. Use the usual opener first (`gh pr view --web`, `xdg-open <url>`).
+Open every pull request you create in the user's browser **exactly once**, and still give the link in the reply. Use the usual opener first (the browser option of the platform CLI, or `xdg-open <url>`).
 
 On WSL, if no opener is available (no `xdg-open`/`wslview`), fall back to the Windows one: `explorer.exe "<url>"`, or `/mnt/c/windows/explorer.exe "<url>"` if it is not on the `PATH`.
 
