@@ -93,6 +93,19 @@ winget install --disable-interactivity --accept-package-agreements --accept-sour
 ## Web browsers
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Google.Chrome
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Mozilla.Firefox
+### Firefox: Gruvbox theme
+# Installed by a policy (the user part of the registry, no admin needed): Firefox fetches the theme "Gruvbox Dark Theme"
+# from addons.mozilla.org at its next start and, as for any theme installed by policy, makes it the active one.
+# normal_installed keeps the theme removable. Firefox then shows "managed by your organization" in its menu.
+# It has no effect when the machine already has an ExtensionSettings policy (a Firefox managed by a company): machine
+# policies win and are not merged with this one. Then install the theme by hand (check about:policies):
+# https://addons.mozilla.org/firefox/addon/gruvbox-dark-theme/
+$firefoxThemeId = '{eb8c4a94-e603-49ef-8e81-73d3c4cc04ff}'
+$firefoxTheme = "HKCU:\Software\Policies\Mozilla\Firefox\ExtensionSettings\$firefoxThemeId"
+# New-Item -Force on an existing key empties it: create the key only when missing.
+if (-not (Test-Path -LiteralPath $firefoxTheme)) { New-Item -Path $firefoxTheme -Force | Out-Null }
+Set-ItemProperty -LiteralPath $firefoxTheme -Name installation_mode -Type String -Value 'normal_installed'
+Set-ItemProperty -LiteralPath $firefoxTheme -Name install_url -Type String -Value "https://addons.mozilla.org/firefox/downloads/latest/$firefoxThemeId/latest.xpi"
 # TODO: Ensure default browser configuration (procmon -> registry set ?)
 # -> https://www.tenforums.com/performance-maintenance/124376-settings-using-powershell-cmd-2.html
 
