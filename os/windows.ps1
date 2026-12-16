@@ -28,6 +28,18 @@ if (($env:Path -split ';') -notcontains $localBin) {
 # (home/windows) and linked by deploy.ps1.
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Microsoft.WindowsTerminal
 
+## Visual Studio Code
+winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Microsoft.VisualStudioCode
+# Gruvbox theme: the extension is installed here, and the theme ("Gruvbox Dark Medium") is selected in the user settings,
+# which are kept by Settings Sync (not in the dotfiles). The installer adds code to the PATH: refresh that of this session.
+$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+$LASTEXITCODE = 0
+code --install-extension jdinhlife.gruvbox
+if ($LASTEXITCODE -ne 0) {
+  Write-Error "Gruvbox extension install failed (exit code $LASTEXITCODE)"
+  exit $LASTEXITCODE
+}
+
 ## Dot files (home/common and home/windows), see deploy.ps1
 # deploy.ps1 needs git, just installed: refresh the PATH of this session.
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
