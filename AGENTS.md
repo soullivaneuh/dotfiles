@@ -37,5 +37,11 @@ Compose project `desktop`, started by `init.sh`. Each service in `.services/<nam
 Images and tags are pinned in the Dockerfiles/`.stack.yml`; bump them explicitly.
 
 ## Conventions
-- Commits use Conventional Commits (`feat(home): ...`, `fix(...)`), via commitizen (`.czrc`); PRs are merged with merge commits.
 - Editor settings are in `.editorconfig`; keep scripts `sh`-compatible unless they are zsh/bash-specific files.
+
+## Merge requests
+The general rules (one branch and PR per point, atomic signed commits, body template, merge commit, history review) are in `home/common/.claude/CLAUDE.md` of this repository. It is loaded as the global `~/.claude/CLAUDE.md` only once `make deploy` has linked it: in a clone where it has not run (CI, cloud session), read that file first. The rules are not repeated here, and this section wins if the two ever differ. Specific to this repository:
+- `review(...)` commits (see the global file) are temporary: no hook or CI of this repository restricts the commit types, and they are always folded into the commit they fix at the history review.
+- A PR that changes a provisioning step (`os/`, `deploy.ps1`): parse-check the PowerShell (`[System.Management.Automation.Language.Parser]::ParseFile`), test the step on a copy of the target config, and say what was not run.
+- A step that changes the real machine (registry, installs, application config) needs the user's explicit yes first, a backup of the file, and the application closed; the user then checks the result.
+- Windows tools reach the WSL clone through `\\wsl.localhost\...`: `deploy.ps1` handles git's `safe.directory` itself, and the links it creates cannot be followed by WSL `ls` (check them from PowerShell).
