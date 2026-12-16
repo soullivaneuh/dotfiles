@@ -19,3 +19,8 @@ On WSL, if no opener is available (no `xdg-open`/`wslview`), fall back to the Wi
 - Never chain openers with `||` (the next one would open the page a second time): that is how a PR got opened twice.
 - Check which opener exists first (`command -v xdg-open wslview explorer.exe`), then run only that one, in its own command, and ignore its exit code.
 - Do not retry after an exit code 1 from `explorer.exe`. Retry only on "command not found" (exit 127).
+
+## Language
+
+Always answer the user in French, unless they explicitly ask for another language. This covers replies, questions and reports, including the summary of a code review or of a tool result written in English.
+Commit messages, pull request titles and bodies, code, comments and the files of a project keep the language of that project (English by default), unless the user says otherwise.
