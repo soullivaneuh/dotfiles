@@ -27,7 +27,7 @@ sh os/linux-desktop.sh
 From a PowerShell session, install the applications (via `winget`) and Claude Code:
 
 ```
-.\os\windows.ps1
+.\os\windows\setup.ps1
 ```
 
 ## Update
