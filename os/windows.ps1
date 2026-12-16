@@ -9,6 +9,7 @@ winget install --disable-interactivity --accept-package-agreements --accept-sour
 
 ## Development
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id GitHub.cli
+winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Git.Git
 ### Claude Code
 # @see https://code.claude.com/docs/en/setup
 irm https://claude.ai/install.ps1 | iex
@@ -21,27 +22,22 @@ if (($userPath -split ';') -notcontains $localBin) {
 if (($env:Path -split ';') -notcontains $localBin) {
   $env:Path = "$env:Path;$localBin"
 }
-# Share settings.json with the dotfiles repo (symlink needs Developer Mode or an elevated shell).
-$claudeDir = Join-Path $env:USERPROFILE '.claude'
-New-Item -ItemType Directory -Force -Path $claudeDir | Out-Null
-New-Item -ItemType SymbolicLink -Force `
-  -Path (Join-Path $claudeDir 'settings.json') `
-  -Target (Join-Path $PSScriptRoot '..\..\.claude\settings.json') | Out-Null
 
-## Windows Terminal (WSL terminal), configuration shared with the dotfiles repo
-# Gruvbox dark scheme included: Windows Terminal has no built-in Gruvbox.
-# @see https://github.com/morhetz/gruvbox
+## Windows Terminal (WSL terminal)
+# Its settings, with a Gruvbox dark scheme (Windows Terminal has no built-in one), are in the dotfiles
+# (home/windows) and linked by deploy.ps1.
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Microsoft.WindowsTerminal
-# Symlink needs Developer Mode or an elevated shell. A real settings.json is moved to settings.json.back.
-$wtState = Join-Path $env:LOCALAPPDATA 'Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState'
-$wtSettings = Join-Path $wtState 'settings.json'
-$wtTarget = (Resolve-Path -ErrorAction Stop (Join-Path $PSScriptRoot 'terminal\settings.json')).Path
-New-Item -ItemType Directory -Force -Path $wtState | Out-Null
-$wtItem = Get-Item -Force $wtSettings -ErrorAction SilentlyContinue
-if ($wtItem -and $wtItem.LinkType -ne 'SymbolicLink') {
-  Move-Item -Force $wtSettings "$wtSettings.back"
+
+## Dot files (home/common and home/windows), see deploy.ps1
+# deploy.ps1 needs git, just installed: refresh the PATH of this session.
+$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+$LASTEXITCODE = 0
+& (Join-Path $PSScriptRoot '..\deploy.ps1')
+if ($LASTEXITCODE -ne 0) {
+  # Do not go on: the next commands would replace the exit code.
+  Write-Error "deploy.ps1 failed (exit code $LASTEXITCODE)"
+  exit $LASTEXITCODE
 }
-New-Item -ItemType SymbolicLink -Force -Path $wtSettings -Target $wtTarget | Out-Null
 
 ## Game platforms
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id EpicGames.EpicGamesLauncher

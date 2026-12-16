@@ -12,12 +12,13 @@ Personal dotfiles for a Debian/Ubuntu machine (also WSL), cloned at `~/p/github.
 - `make update`: `git diff --exit-code` (fails on a dirty tree), `git pull --rebase`, then updates submodules. The first interactive zsh after a reboot runs `make update deploy` by itself (`.zshrc`, lock in `/tmp/$USER/zsh/update.lock`).
 - `make init`: runs `init.sh` (gruvbox xfce4 themes, then `docker compose` pull/build/up of `.stack.yml` as project `desktop`). Needs a running Docker daemon.
 - `make clean` / `sh deploy.sh --clean`: remove the links created by deploy.
-- `sh setup.sh`: full bootstrap of a fresh machine (apt packages, ghq, keybase/GPG, zplug, tpm, nvm, rvm, Claude Code). `os/linux-desktop.sh` and `os/windows/setup.ps1` are the platform-specific extras.
+- `sh setup.sh`: full bootstrap of a fresh machine (apt packages, ghq, keybase/GPG, zplug, tpm, nvm, rvm, Claude Code). `os/linux-desktop.sh` and `os/windows.ps1` are the platform-specific extras (provisioning only: nothing under `os/` is linked).
+- `.\deploy.ps1` (Windows, PowerShell): the counterpart of `deploy.sh` for `home/common` and `home/windows`, linked into `%USERPROFILE%` (`-Clean` removes the links). Like `deploy.sh`, it links only the tracked files (it needs `git`, installed by `os/windows.ps1`).
 
 ## Architecture
 
 ### Deployment (`deploy.sh`)
-The repository holds one home tree per environment under `home/`: `home/common` (shared by Linux/WSL and Windows, e.g. `.claude`) and `home/linux`. The path of a file below `home/<environment>/` is its path in `$HOME`; the same path in two trees makes `deploy.sh` fail. Links are made **file by file** for every tracked path of the trees listed in `HOME_TREES` (`deploy.sh`), so `~/.config`, `~/.gnupg`, etc. stay real directories and app state never lands in the repo. A submodule is linked as a whole directory. Consequences when adding files:
+The repository holds one home tree per environment under `home/`: `home/common` (shared by Linux/WSL and Windows, e.g. `.claude`), `home/linux` and `home/windows` (mirrors `%USERPROFILE%`, `AppData` included; deployed by `deploy.ps1`, not by `deploy.sh`). The path of a file below `home/<environment>/` is its path in `$HOME`; the same path in two trees makes `deploy.sh` fail. Links are made **file by file** for every tracked path of the trees listed in `HOME_TREES` (`deploy.sh`), so `~/.config`, `~/.gnupg`, etc. stay real directories and app state never lands in the repo. A submodule is linked as a whole directory. Consequences when adding files:
 - A new tracked file below `home/common/` or `home/linux/` is linked on the next `make deploy`. What is outside `home/` (Makefile, README, AGENTS.md, CLAUDE.md, the scripts, `.stack.yml`, `.services/`, `os/`, `.gitignore`, `.gitmodules`, `.editorconfig`) is never deployed.
 - An existing real file in `$HOME` is moved to `<file>.back`; links pointing into the repo whose target vanished are removed.
 - Only tracked files are deployed, so a new file must be `git add`ed before `make deploy` picks it up.
