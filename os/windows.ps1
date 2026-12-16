@@ -123,6 +123,8 @@ Set-ItemProperty -LiteralPath $firefoxTheme -Name install_url -Type String -Valu
 ## Notepad++
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Notepad++.Notepad++
 ### Notepad++: Gruvbox theme
+# The Markdown language definitions (userDefineLangs, light and dark mode) have Gruvbox colors: they are in the dotfiles
+# (home/windows) and linked by deploy.ps1. Without them, Notepad++ uses its own Markdown colors (dark blue on light).
 # "Gruvbox dark medium" of William J. Burton's port (GPL v3, https://github.com/wburton95/Notepadpp-Gruvbox-Port): downloaded at
 # a pinned commit (SHA256 checked) into the themes of the user, then selected in config.xml (DarkMode).
 $nppDir = Join-Path $env:APPDATA 'Notepad++'
