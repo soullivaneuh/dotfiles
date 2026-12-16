@@ -1,17 +1,27 @@
 # Global instructions
 
+## Working on a change (bugfix, feature)
+
+- One branch (`feat/<topic>`, `fix/<topic>`, `refactor/<topic>`) and one pull request (merge request) per point. Stay on the work branch after pushing.
+- Never merge before the user says ok: wait for their validation, then follow "Merging a pull request" and re-list the remaining points.
+- Commits follow Conventional Commits (`type(scope): imperative subject`) and are atomic: one logical change each. Add the files by name (never `git commit -a`), sign the commit, and end the message with the `Co-Authored-By` line given by the session.
+- Pull request body: `## What changes`, `## Why` (when a choice was made), `## Checked` (what was really run, with the result), `## Not run` (what was not, and why), then the Claude Code line given by the session. Be plain about what is untested.
+- To update the title or the body of an existing merge request, use the CLI or the API of the hosting platform (GitHub, GitLab or equivalent); if the CLI command fails, call the API directly.
+- A code change on an existing merge request is applied as a **new commit** on top of the branch: never amend, rebase or force-push the existing commits to apply it. Its type is the non-standard `review` (`review(<scope>): <what is fixed>`: the subject says what the fix does, not that a review happened), so these commits are easy to recognise and to fold later. If the project uses commitizen (its `.czrc` may be global or local to the project), its `cz` prompt only offers a fixed list of types without `review`: make this commit with `git commit` directly, after checking that no hook or CI rule restricts the types. If the added commit is a new logical change seen from the target branch, atomic by itself, it keeps a normal Conventional Commits type instead: a fix of something this merge request introduced is not one.
+- The review of the commits (skill `mr-history-review`) is done whenever the user asks for it, and only then.
+
 ## Merging a pull request
 
 When the user says "merge" (about a PR), do all of these, in order:
 
-1. Merge the PR (merge commit, e.g. `gh pr merge <n> --merge`).
+1. Merge the PR in the standard way, with a merge commit. Always, never squash nor rebase: the history of the branch stays visible.
 2. Delete the remote branch.
 3. Delete the local branch.
 4. Switch back to the main branch and pull it (`git pull --rebase`).
 
 ## Opening a URL in the browser
 
-Open every pull request you create in the user's browser **exactly once**, and still give the link in the reply. Use the usual opener first (`gh pr view --web`, `xdg-open <url>`).
+Open every pull request you create in the user's browser **exactly once**, and still give the link in the reply. Use the usual opener first (the browser option of the platform CLI, or `xdg-open <url>`).
 
 On WSL, if no opener is available (no `xdg-open`/`wslview`), fall back to the Windows one: `explorer.exe "<url>"`, or `/mnt/c/windows/explorer.exe "<url>"` if it is not on the `PATH`.
 
