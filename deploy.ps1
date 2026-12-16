@@ -1,0 +1,79 @@
+# Link the dot files of this repository into the user profile, file by file (Windows counterpart of deploy.sh).
+#
+#   deploy.ps1          create the links
+#   deploy.ps1 -Clean   remove the links created by this script
+#
+# The path of a file below home/<environment>/ is its path in %USERPROFILE%. The trees are
+# home/common (shared with Linux) and home/windows. Symlinks need Developer Mode or an elevated shell.
+param([switch]$Clean)
+
+Set-StrictMode -Version latest
+$ErrorActionPreference = 'Stop'
+
+$trees = 'common', 'windows'
+# Where a path of a home tree goes: Local AppData may be redirected, so it is not assumed below the profile.
+function Get-Destination([string]$Path) {
+    $localAppData = 'AppData\Local\'
+    if ($Path.StartsWith($localAppData, [StringComparison]::OrdinalIgnoreCase)) {
+        return Join-Path $env:LOCALAPPDATA $Path.Substring($localAppData.Length)
+    }
+    return Join-Path $env:USERPROFILE $Path
+}
+
+# The target of a link, in the form of the paths of the repository (a UNC target is reported as UNC\server\share).
+function Get-LinkTarget($Item) {
+    $target = @($Item.Target)[0]
+    if ($target -like 'UNC\*') { $target = '\' + $target.Substring(3) }
+    return $target
+}
+
+# Like deploy.sh, only the files tracked by git are linked: no local or temporary file reaches the profile.
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+    throw 'git is required (winget install Git.Git, then open a new PowerShell session)'
+}
+$files = foreach ($tree in $trees) {
+    $prefix = "home/$tree/"
+    $tracked = git -C $PSScriptRoot -c core.quotepath=off ls-files "home/$tree"
+    if ($LASTEXITCODE -ne 0) { throw "git ls-files failed for home/$tree" }
+    foreach ($line in $tracked) {
+        $path = $line.Substring($prefix.Length).Replace('/', '\')
+        [pscustomobject]@{ Source = Join-Path $PSScriptRoot ($line.Replace('/', '\')); Path = $path }
+    }
+}
+
+# A path present in several trees would be linked to the last one: refuse it (not when cleaning, which must stay possible).
+$duplicates = $files | Group-Object Path | Where-Object Count -gt 1
+if ($duplicates -and -not $Clean) {
+    throw "Present in several home trees: $($duplicates.Name -join ', ')"
+}
+
+$failures = 0
+foreach ($file in $files) {
+    $destination = Get-Destination $file.Path
+    $item = Get-Item -Force $destination -ErrorAction SilentlyContinue
+    $isLink = $item -and $item.LinkType -eq 'SymbolicLink'
+
+    if ($Clean) {
+        # Only the links to this repository: a link set up by the user elsewhere stays.
+        if ($isLink -and (Get-LinkTarget $item) -eq $file.Source) {
+            Remove-Item -Force $destination
+            Write-Host "unlink $($file.Path)"
+        }
+        continue
+    }
+
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
+    if ($item -and -not $isLink) {
+        if (Test-Path "$destination.back") {
+            Write-Warning "$destination exists and so does $destination.back, leaving it"
+            $failures++
+            continue
+        }
+        Move-Item $destination "$destination.back"
+        Write-Host "moved $destination to $destination.back"
+    }
+    New-Item -ItemType SymbolicLink -Force -Path $destination -Target $file.Source | Out-Null
+    Write-Host "link $($file.Path)"
+}
+
+if ($failures -gt 0) { exit 1 }

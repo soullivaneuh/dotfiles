@@ -4,20 +4,14 @@
 #   deploy.sh          create the links (and remove the dangling ones)
 #   deploy.sh --clean  remove the links created by this script
 #
-# The files are the ones tracked by git, so the directories of the home
-# directory (~/.config, ~/.gnupg...) stay real directories: the state of the
-# applications never ends up in this repository. A submodule is linked as a
-# whole directory.
+# The files are the ones tracked by git in the home trees of this repository
+# (home/common, home/linux), so the directories of the home directory (~/.config, ~/.gnupg...)
+# stay real directories: the state of the applications never ends up in this
+# repository. A submodule is linked as a whole directory. The path of a file in
+# the repository is its path in the home directory, below home/<environment>/.
 
-# What is not configuration of the home directory.
-is_excluded() {
-  case "$1" in
-    Makefile | README.md | AGENTS.md | CLAUDE.md | deploy.sh | init.sh | setup.sh | gpg-trust.exp) return 0 ;;
-    .gitignore | .gitmodules | .editorconfig) return 0 ;;
-    .stack.yml | .services/* | os/*) return 0 ;;
-  esac
-  return 1
-}
+# The home trees to deploy, in this order.
+HOME_TREES="home/common home/linux"
 
 DOTPATH="$(cd "$(dirname "$0")" && pwd -P)"
 failures=0
@@ -35,17 +29,22 @@ in_repo() {
   return 1
 }
 
-# The tracked files to link (a submodule is one path).
+# The tracked files to link, as paths of the repository (a submodule is one path).
 list_files() {
-  git -C "${DOTPATH}" -c core.quotepath=off ls-files |
-    while IFS= read -r path; do
-      is_excluded "${path}" || printf '%s\n' "${path}"
-    done
+  for tree in ${HOME_TREES}; do
+    git -C "${DOTPATH}" -c core.quotepath=off ls-files "${tree}"
+  done
+}
+
+# The path in the home directory of a path of the repository: home/linux/.zshrc -> .zshrc
+home_path() {
+  printf '%s\n' "${1#home/*/}"
 }
 
 link() {
-  path="$1"
-  src="${DOTPATH}/${path}"
+  repo="$1"
+  path="$(home_path "${repo}")"
+  src="${DOTPATH}/${repo}"
   dst="${HOME}/${path}"
   parent="$(dirname "${dst}")"
 
@@ -81,10 +80,14 @@ link() {
 }
 
 unlink_one() {
-  path="$1"
+  repo="$1"
+  path="$(home_path "${repo}")"
   dst="${HOME}/${path}"
-  if [ -L "${dst}" ] && [ "$(readlink "${dst}")" = "${DOTPATH}/${path}" ]; then
-    rm "${dst}" && printf 'unlink %s\n' "${path}"
+  # The former layout linked the file from the root of the repository.
+  if [ -L "${dst}" ]; then
+    case "$(readlink "${dst}")" in
+      "${DOTPATH}/${repo}" | "${DOTPATH}/${path}") rm "${dst}" && printf 'unlink %s\n' "${path}" ;;
+    esac
   fi
 }
 
@@ -92,8 +95,8 @@ unlink_one() {
 remove_dangling() {
   # Every directory above a deployed file, ~ included.
   { printf '%s\n' "${HOME}"
-    while IFS= read -r path; do
-      dir="$(dirname "${path}")"
+    while IFS= read -r repo; do
+      dir="$(dirname "$(home_path "${repo}")")"
       while [ "${dir}" != "." ]; do
         printf '%s\n' "${HOME}/${dir}"
         dir="$(dirname "${dir}")"
@@ -118,6 +121,13 @@ esac
 list="$(mktemp)" || exit 1
 trap 'rm -f "${list}"' EXIT
 list_files > "${list}"
+
+# A path present in several trees would be linked to the last one: refuse it (not when cleaning, which must stay possible).
+duplicates="$(while IFS= read -r repo; do home_path "${repo}"; done < "${list}" | sort | uniq -d)"
+if [ -n "${duplicates}" ] && [ "${action}" = link ]; then
+  printf 'deploy: present in several home trees:\n%s\n' "${duplicates}" >&2
+  exit 1
+fi
 
 while IFS= read -r path; do
   "${action}" "${path}"

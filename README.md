@@ -24,10 +24,10 @@ sh os/linux-desktop.sh
 
 ### Windows
 
-From a PowerShell session, install the applications (via `winget`) and Claude Code:
+From a PowerShell session, install the applications (via `winget`), then link the dot files of `home/common` and `home/windows` (`deploy.ps1`, which can be run alone; it needs Developer Mode or an elevated shell):
 
 ```
-.\os\windows\setup.ps1
+.\os\windows.ps1
 ```
 
 ## Update
@@ -40,6 +40,8 @@ make update deploy
 ```
 
 `make update` stops if the working tree has local changes. The first interactive zsh shell after a reboot runs both commands by itself.
+
+The files live in one home tree per environment: `home/common` (Linux and Windows), `home/linux` and `home/windows`. On a clone made before this layout, the former submodule directories (`.gruvbox-contrib`, `.vendor`) stay at the root as untracked directories after the update: remove them once `make deploy` has run.
 
 For more information about the available commands:
 

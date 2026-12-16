@@ -1,6 +1,7 @@
 # Source: https://github.com/b4b4r07/dotfiles/blob/master/Makefile
 
 DOTPATH    := $(realpath $(dir $(lastword $(MAKEFILE_LIST))))
+LINUX_HOME := $(DOTPATH)/home/linux
 
 .DEFAULT_GOAL := help
 
@@ -10,8 +11,10 @@ deploy: ## Link the dot files to the home directory, file by file
 	@echo '==> Start to deploy dotfiles to home directory.'
 	@echo ''
 	@sh $(DOTPATH)/deploy.sh
-	cat `grep '#include' .Xresources | cut -d' ' -f2 | tr -d '"'` > $(HOME)/.Xdefaults
-	grep -v '#include' .Xresources >> $(HOME)/.Xdefaults
+	@# Built aside: a missing include (submodule not checked out) must not truncate the current file.
+	cd $(LINUX_HOME) && { cat `grep '#include' .Xresources | cut -d' ' -f2 | tr -d '"'` && grep -v '#include' .Xresources; } > $(HOME)/.Xdefaults.new \
+		&& mv $(HOME)/.Xdefaults.new $(HOME)/.Xdefaults \
+		|| { rm -f $(HOME)/.Xdefaults.new; exit 1; }
 
 init: ## Setup environment settings
 	@DOTPATH=$(DOTPATH) sh $(DOTPATH)/init.sh
