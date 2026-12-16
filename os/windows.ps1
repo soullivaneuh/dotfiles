@@ -39,6 +39,41 @@ if ($LASTEXITCODE -ne 0) {
   exit $LASTEXITCODE
 }
 
+## Theme: dark mode and Gruvbox accent (HKCU only, no admin needed)
+# Gruvbox bright orange #d65d0e. Registry colors: ABGR DWORDs (0xFF, blue, green, red) for the accent keys,
+# 0xC4 (alpha) then RGB for the DWM colorization keys.
+# Windows rebuilds the accent from AccentPalette (7 shades, light to dark, as RGB0 bytes + a legacy 8th color), and
+# overwrites the other keys with the default blue if it does not match: write the palette too.
+$accentPalette = 'efbe9f00e69e6e00de7d3e00d65d0e00b64f0c00803808004b210500f7630c00'
+$paletteBytes = [byte[]]($accentPalette -split '(?<=\G..)(?=.)' | ForEach-Object { [Convert]::ToByte($_, 16) })
+# New-Item -Force on an existing key empties it (lost values): create the keys only when missing.
+$personalize = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
+if (-not (Test-Path $personalize)) { New-Item -Path $personalize -Force | Out-Null }
+Set-ItemProperty -Path $personalize -Name AppsUseLightTheme -Type DWord -Value 0
+Set-ItemProperty -Path $personalize -Name SystemUsesLightTheme -Type DWord -Value 0
+# Keep the Start menu and the taskbar neutral (no accent tint): Gruvbox backgrounds come with Windhawk.
+Set-ItemProperty -Path $personalize -Name ColorPrevalence -Type DWord -Value 0
+$dwm = 'HKCU:\Software\Microsoft\Windows\DWM'
+if (-not (Test-Path $dwm)) { New-Item -Path $dwm -Force | Out-Null }
+Set-ItemProperty -Path $dwm -Name ColorPrevalence -Type DWord -Value 0
+Set-ItemProperty -Path $dwm -Name AccentColor -Type DWord -Value ([int]0xFF0E5DD6)
+Set-ItemProperty -Path $dwm -Name ColorizationColor -Type DWord -Value ([int]0xC4D65D0E)
+Set-ItemProperty -Path $dwm -Name ColorizationAfterglow -Type DWord -Value ([int]0xC4D65D0E)
+$explorerAccent = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Accent'
+if (-not (Test-Path $explorerAccent)) { New-Item -Path $explorerAccent -Force | Out-Null }
+Set-ItemProperty -Path $explorerAccent -Name AccentPalette -Type Binary -Value $paletteBytes
+Set-ItemProperty -Path $explorerAccent -Name AccentColorMenu -Type DWord -Value ([int]0xFF0E5DD6)
+Set-ItemProperty -Path $explorerAccent -Name StartColorMenu -Type DWord -Value ([int]0xFF0C4FB6)
+# Tell the running apps (Explorer, Chrome...) that the colors changed, so no sign out is needed.
+if (-not ('Win32.Native' -as [type])) {
+  Add-Type -Namespace Win32 -Name Native -MemberDefinition '[DllImport("user32.dll", CharSet = CharSet.Auto)] public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint Msg, UIntPtr wParam, string lParam, uint flags, uint timeout, out UIntPtr result);'
+}
+$broadcastResult = [UIntPtr]::Zero
+[Win32.Native]::SendMessageTimeout([IntPtr]0xFFFF, 0x1A, [UIntPtr]::Zero, 'ImmersiveColorSet', 2, 5000, [ref]$broadcastResult) | Out-Null
+# The taskbar (tray flyouts included) and the Start menu keep the previous tint in cache until Explorer restarts.
+# Windows starts it again by itself, and the Start menu with it. Open File Explorer windows are closed.
+Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
+
 ## Game platforms
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id EpicGames.EpicGamesLauncher
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Valve.Steam
