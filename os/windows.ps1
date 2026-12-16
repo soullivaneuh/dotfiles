@@ -120,4 +120,48 @@ Set-ItemProperty -LiteralPath $firefoxTheme -Name install_url -Type String -Valu
 # TODO: Ensure default browser configuration (procmon -> registry set ?)
 # -> https://www.tenforums.com/performance-maintenance/124376-settings-using-powershell-cmd-2.html
 
+## Notepad++
+winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Notepad++.Notepad++
+### Notepad++: Gruvbox theme
+# "Gruvbox dark medium" of William J. Burton's port (GPL v3, https://github.com/wburton95/Notepadpp-Gruvbox-Port): downloaded at
+# a pinned commit (SHA256 checked) into the themes of the user, then selected in config.xml (DarkMode).
+$nppDir = Join-Path $env:APPDATA 'Notepad++'
+$nppThemeFile = Join-Path $nppDir 'themes\Gruvbox dark medium.xml'
+$nppThemeUrl = 'https://raw.githubusercontent.com/wburton95/Notepadpp-Gruvbox-Port/d657226673cf2f83dafcec6c684c6e80e428cefe/themes/Gruvbox%20dark%20medium.xml'
+$nppThemeSha256 = 'dab247f95ac24667a166e0ba73a0389c38e54dc9104386bf13f95f7c2db7699e'
+if (-not (Test-Path -LiteralPath (Split-Path $nppThemeFile))) { New-Item -ItemType Directory -Path (Split-Path $nppThemeFile) | Out-Null }
+$nppThemeTemp = Join-Path ([IO.Path]::GetTempPath()) 'npp-gruvbox-dark-medium.xml'
+Invoke-WebRequest -UseBasicParsing -Uri $nppThemeUrl -OutFile $nppThemeTemp
+if ((Get-FileHash -LiteralPath $nppThemeTemp -Algorithm SHA256).Hash -ne $nppThemeSha256) {
+  Remove-Item -LiteralPath $nppThemeTemp
+  Write-Error 'Notepad++ Gruvbox theme: SHA256 mismatch'
+  exit 1
+}
+Move-Item -LiteralPath $nppThemeTemp -Destination $nppThemeFile -Force
+# Notepad++ (8.9) takes its theme from the DarkMode element of config.xml: dark mode on, with the file name of the theme in
+# themes\ as darkThemeName. It rewrites config.xml when it exits, and creates it at its first run: edit it only when
+# Notepad++ is not running and the file exists. Otherwise: Settings > Style Configurator, "Gruvbox dark medium".
+$nppConfig = Join-Path $nppDir 'config.xml'
+if ((Get-Process -Name notepad++ -ErrorAction SilentlyContinue) -or -not (Test-Path -LiteralPath $nppConfig)) {
+  Write-Warning 'Notepad++ is running or was never started: select "Gruvbox dark medium" in Settings > Style Configurator.'
+} else {
+  $nppXml = New-Object System.Xml.XmlDocument
+  $nppXml.PreserveWhitespace = $true
+  $nppXml.Load($nppConfig)
+  $nppGuiConfigs = $nppXml.SelectSingleNode('/NotepadPlus/GUIConfigs')
+  $nppDarkMode = $nppGuiConfigs.SelectSingleNode('GUIConfig[@name="DarkMode"]')
+  if (-not $nppDarkMode) {
+    $nppDarkMode = $nppXml.CreateElement('GUIConfig')
+    $nppDarkMode.SetAttribute('name', 'DarkMode')
+    $nppGuiConfigs.AppendChild($nppDarkMode) | Out-Null
+  }
+  $nppDarkMode.SetAttribute('enable', 'yes')
+  $nppDarkMode.SetAttribute('darkThemeName', (Split-Path $nppThemeFile -Leaf))
+  # Without a BOM, like the file written by Notepad++.
+  $nppWriterSettings = New-Object System.Xml.XmlWriterSettings
+  $nppWriterSettings.Encoding = New-Object System.Text.UTF8Encoding($false)
+  $nppWriter = [System.Xml.XmlWriter]::Create($nppConfig, $nppWriterSettings)
+  try { $nppXml.Save($nppWriter) } finally { $nppWriter.Close() }
+}
+
 # TODO: WSL install
