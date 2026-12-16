@@ -1,5 +1,10 @@
 {
   "model": "sonnet",
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    }
+  },
   "advisorModel": "opus",
   "theme": "auto"
 }
