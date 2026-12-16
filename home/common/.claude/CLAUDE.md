@@ -14,7 +14,7 @@
 
 When the user says "merge" (about a PR), do all of these, in order:
 
-1. Merge the PR (merge commit, e.g. `gh pr merge <n> --merge`).
+1. Merge the PR in the standard way, with a merge commit. Always, never squash nor rebase: the history of the branch stays visible.
 2. Delete the remote branch.
 3. Delete the local branch.
 4. Switch back to the main branch and pull it (`git pull --rebase`).
