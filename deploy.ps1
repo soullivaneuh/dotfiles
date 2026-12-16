@@ -31,9 +31,13 @@ function Get-LinkTarget($Item) {
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
     throw 'git is required (winget install Git.Git, then open a new PowerShell session)'
 }
+# The clone may be in WSL (\\wsl.localhost\...): Git for Windows then refuses it ("dubious ownership"), as the owner is
+# not the Windows user. Trust it for these git calls only (command line, the configuration of the user is not changed).
+$safeDirectory = $PSScriptRoot.Replace('\', '/')
+if ($PSScriptRoot.StartsWith('\\')) { $safeDirectory = "%(prefix)/$safeDirectory" }
 $files = foreach ($tree in $trees) {
     $prefix = "home/$tree/"
-    $tracked = git -C $PSScriptRoot -c core.quotepath=off ls-files "home/$tree"
+    $tracked = git -c "safe.directory=$safeDirectory" -C $PSScriptRoot -c core.quotepath=off ls-files "home/$tree"
     if ($LASTEXITCODE -ne 0) { throw "git ls-files failed for home/$tree" }
     foreach ($line in $tracked) {
         $path = $line.Substring($prefix.Length).Replace('/', '\')
