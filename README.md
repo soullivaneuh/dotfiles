@@ -30,6 +30,8 @@ From a PowerShell session, install the applications (via `winget`), then link th
 .\os\windows.ps1
 ```
 
+It also sets the Gruvbox desktop theme: dark mode and accent through the registry, then the taskbar and Start menu styles through [Windhawk](https://windhawk.net) (`os\windows\windhawk`, one UAC prompt; to run alone: `.\os\windows\windhawk\setup.ps1`). Windhawk is the 2.0 beta for now, as it is the first version with a command line interface.
+
 ## Update
 
 On an already cloned repository, `make update` fetches the changes (`git pull --rebase`, submodules included) and `make deploy` links the dot files to the home directory:

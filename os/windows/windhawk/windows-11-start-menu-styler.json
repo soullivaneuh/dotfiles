@@ -1,0 +1,198 @@
+{
+  "controlStyles": [
+    {
+      "target": "Border#AcrylicBorder",
+      "styles": [
+        "Background=#282828",
+        "BorderBrush=#504945"
+      ]
+    },
+    {
+      "target": "Border#AcrylicOverlay",
+      "styles": [
+        "Background=#282828"
+      ]
+    },
+    {
+      "target": "Border#LayerBorder, Border#AccentLayerBorder",
+      "styles": [
+        "Visibility=Collapsed"
+      ]
+    },
+    {
+      "target": "StartMenu.SearchBoxToggleButton > Grid > Border",
+      "styles": [
+        "Background=#3c3836",
+        "BorderBrush=transparent"
+      ]
+    },
+    {
+      "target": "StartMenu.ExpandedFolderList > Grid > Border",
+      "styles": [
+        "Background=#3c3836"
+      ]
+    },
+    {
+      "target": "TextBlock#PlaceholderText",
+      "styles": [
+        "Foreground=#80ebdbb2"
+      ]
+    },
+    {
+      "target": "Windows.UI.Xaml.Controls.Button > Grid@CommonStates",
+      "styles": [
+        "Background=#d2d65d0e",
+        "CornerRadius=4"
+      ]
+    },
+    {
+      "target": "StackPanel > Windows.UI.Xaml.Controls.Button",
+      "styles": [
+        "Background=Transparent",
+        "BorderBrush=Transparent"
+      ]
+    },
+    {
+      "target": "Microsoft.UI.Xaml.Controls.ItemsRepeater > Windows.UI.Xaml.Controls.Button",
+      "styles": [
+        "Background=Transparent",
+        "BorderBrush=Transparent"
+      ]
+    },
+    {
+      "target": "TextBlock#DisplayName",
+      "styles": [
+        "Foreground=#ebdbb2"
+      ]
+    },
+    {
+      "target": "TextBlock#Title",
+      "styles": [
+        "Foreground=#ebdbb2"
+      ]
+    },
+    {
+      "target": "TextBlock#Subtitle",
+      "styles": [
+        "Foreground=#a89984"
+      ]
+    },
+    {
+      "target": "TextBlock#PinnedListHeaderText",
+      "styles": [
+        "Foreground=#fe8019"
+      ]
+    },
+    {
+      "target": "TextBlock#TopLevelSuggestionsListHeaderText",
+      "styles": [
+        "Foreground=#fe8019"
+      ]
+    },
+    {
+      "target": "TextBlock#AllAppsHeading",
+      "styles": [
+        "Foreground=#fe8019"
+      ]
+    },
+    {
+      "target": "TextBlock#MoreSuggestionsListHeaderText",
+      "styles": [
+        "Foreground=#fe8019"
+      ]
+    },
+    {
+      "target": "TextBlock#AppDisplayName",
+      "styles": [
+        "Foreground=#ebdbb2"
+      ]
+    },
+    {
+      "target": "TextBlock#Text",
+      "styles": [
+        "Foreground=#fabd2f"
+      ]
+    },
+    {
+      "target": "TextBlock#FolderGlyph",
+      "styles": [
+        "Foreground=#fabd2f"
+      ]
+    },
+    {
+      "target": "TextBlock#StatusMessage",
+      "styles": [
+        "Foreground=#fe8019"
+      ]
+    },
+    {
+      "target": "Windows.UI.Xaml.Controls.Border#ContentBorder > Windows.UI.Xaml.Controls.Grid#DroppedFlickerWorkaroundWrapper > Border@CommonStates",
+      "styles": [
+        "Background:=<LinearGradientBrush StartPoint=\"0.5,0\" EndPoint=\"0,0.5\"> <GradientStop Color=\"#26d65d0e\" Offset=\"0\" /><GradientStop Color=\"#26fabd2f\" Offset=\"1\" /></LinearGradientBrush>",
+        "BorderBrush:=<LinearGradientBrush StartPoint=\"0.5,0\" EndPoint=\"0,0.5\"> <GradientStop Color=\"#82d65d0e\" Offset=\"0\" /><GradientStop Color=\"#82fabd2f\" Offset=\"1\" /></LinearGradientBrush>",
+        "CornerRadius=6"
+      ]
+    },
+    {
+      "target": "Windows.UI.Xaml.Controls.Border#ContentBorder > Windows.UI.Xaml.Controls.Grid#DroppedFlickerWorkaroundWrapper > Border#BackgroundBorder",
+      "styles": [
+        "Background=Transparent"
+      ]
+    },
+    {
+      "target": "Border#AppBorder, Border#AccentAppBorder",
+      "styles": [
+        "Background=#282828"
+      ]
+    },
+    {
+      "target": "Border#TaskbarSearchBackground",
+      "styles": [
+        "Background=#3c3836",
+        "BorderBrush=Transparent"
+      ]
+    },
+    {
+      "target": "Grid",
+      "styles": [
+        "RequestedTheme=2"
+      ]
+    },
+    {
+      "target": "TextBlock#UserTileNameText",
+      "styles": [
+        "Foreground=#83a598"
+      ]
+    },
+    {
+      "target": "Windows.UI.Xaml.Controls.ContentPresenter > Windows.UI.Xaml.Controls.FontIcon > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.TextBlock",
+      "styles": [
+        "Foreground=#a89984"
+      ]
+    },
+    {
+      "target": "Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.FontIcon > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.TextBlock",
+      "styles": [
+        "Foreground=#fabd2f"
+      ]
+    },
+    {
+      "target": "MenuFlyoutPresenter",
+      "styles": [
+        "Background=#3c3836"
+      ]
+    },
+    {
+      "target": "Windows.UI.Xaml.Controls.FontIcon#SearchGlyph > Windows.UI.Xaml.Controls.Grid > Windows.UI.Xaml.Controls.TextBlock",
+      "styles": [
+        "Foreground=#3c3836"
+      ]
+    },
+    {
+      "target": "Microsoft.UI.Xaml.Controls.DropDownButton > Grid",
+      "styles": [
+        "Background=#d2d65d0e"
+      ]
+    }
+  ]
+}

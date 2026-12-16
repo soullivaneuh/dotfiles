@@ -74,6 +74,16 @@ $broadcastResult = [UIntPtr]::Zero
 # Windows starts it again by itself, and the Start menu with it. Open File Explorer windows are closed.
 Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
 
+## Windhawk: Gruvbox taskbar and Start menu, see os\windows\windhawk\setup.ps1
+# Windhawk 2.0 beta, downloaded (the winget package only has 1.x): it asks for the admin rights (UAC prompt).
+# TODO: Install it with winget once 2.0 is stable, https://github.com/soullivaneuh/dotfiles/issues/92
+$LASTEXITCODE = 0
+& (Join-Path $PSScriptRoot 'windows\windhawk\setup.ps1')
+if ($LASTEXITCODE -ne 0) {
+  Write-Error "windows\windhawk\setup.ps1 failed (exit code $LASTEXITCODE)"
+  exit $LASTEXITCODE
+}
+
 ## Game platforms
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id EpicGames.EpicGamesLauncher
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Valve.Steam
