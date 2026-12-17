@@ -33,5 +33,5 @@ On WSL, if no opener is available (no `xdg-open`/`wslview`), fall back to the Wi
 
 ## Language
 
-Always answer the user in French, unless they explicitly ask for another language. This covers replies, questions and reports, including the summary of a code review or of a tool result written in English.
-Commit messages, pull request titles and bodies, code, comments and the files of a project keep the language of that project (English by default), unless the user says otherwise.
+Always answer the user in French, in the conversation, unless they explicitly ask for another language. This covers replies, questions and reports, including the summary of a code review or of a tool result written in English. It is about what you say to the user in the conversation, and nothing else.
+Everything else keeps the language of the project (English by default), unless the user says otherwise: commit messages, code, comments and the files of a project. What is written on a hosting platform (pull request or merge request titles and bodies, issues, review comments and replies) is in English, again unless the user says otherwise.

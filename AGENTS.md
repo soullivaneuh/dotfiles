@@ -38,6 +38,7 @@ Images and tags are pinned in the Dockerfiles/`.stack.yml`; bump them explicitly
 
 ## Conventions
 - Editor settings are in `.editorconfig`; keep scripts `sh`-compatible unless they are zsh/bash-specific files.
+- Everything written on the hosting platform (pull request titles and bodies, issues, review comments and replies) is in English, whatever the language of the conversation with the agent. CodeRabbit reads this file, among others, as a guideline.
 - Git config: what is shared by Linux/WSL and Windows is in `home/common/.gitconfig.d/common.gitconfig`, included first by `home/linux/.gitconfig` and `home/windows/.gitconfig`, which keep only what is specific to their environment. The shared file must work with Git for Windows: no zsh, no dashed command (`git-add`), no Linux-only tool, and `**/` rather than `~/` to match a path of `gitdir`.
 
 ## Merge requests
