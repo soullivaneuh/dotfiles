@@ -20,9 +20,10 @@
 	dic = diff --cached
 	diffstat = diff --stat
 	lc = !git oneline ORIG_HEAD.. --stat --no-merges
-	addm = !git-ls-files -m -z | xargs -0 git-add && git status
-	addu = !git-ls-files -o --exclude-standard -z | xargs -0 git-add && git status
-	rmm = !git ls-files -d -z | xargs -0 git-rm && git status
+	# The names of the files come from ls-files: "--literal-pathspecs" and "--" keep names like a[1].txt or --all literal.
+	addm = !git ls-files -m -z | xargs -0 git --literal-pathspecs add -- && git status
+	addu = !git ls-files -o --exclude-standard -z | xargs -0 git --literal-pathspecs add -- && git status
+	rmm = !git ls-files -d -z | xargs -0 git --literal-pathspecs rm -- && git status
 	# https://github.com/caarlos0/git-add-remote
 	add-upstream = !zsh -ic \"add-upstream $*\"
 	add-remote = !zsh -ic \"add-remote $*\"
