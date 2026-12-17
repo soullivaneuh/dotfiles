@@ -1,0 +1,11 @@
+# Global git config of Windows (linked as ~\.gitconfig by deploy.ps1). Git for Windows also reads the system config
+# (C:\Program Files\Git\etc\gitconfig), which has the credential helper, autocrlf, LFS...
+
+# Git for Windows refuses a repository owned by another user ("dubious ownership"), and the owner of a WSL folder seen
+# from Windows is never the Windows user. Trust the UNC roots of WSL with "/*" (every repository below them): all the
+# distros, present or future, and their new clones. The Windows disks and the other shares stay protected ("*" would
+# turn the check off everywhere). Both spellings are listed, as Git compares the path as it was given (\\wsl$\ is the
+# old one). %(prefix)/ is how Git for Windows reads a UNC path in this setting (same as deploy.ps1).
+[safe]
+	directory = %(prefix)///wsl.localhost/*
+	directory = %(prefix)///wsl$/*

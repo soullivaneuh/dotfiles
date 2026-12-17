@@ -51,14 +51,6 @@ if ($LASTEXITCODE -ne 0) {
   exit $LASTEXITCODE
 }
 
-## Git: trust the projects kept in WSL
-# Without it, Git for Windows refuses them ("dubious ownership"). Details in os/windows/git/setup.ps1.
-& (Join-Path $PSScriptRoot 'windows\git\setup.ps1')
-if ($LASTEXITCODE -ne 0) {
-  Write-Error "git setup failed (exit code $LASTEXITCODE)"
-  exit $LASTEXITCODE
-}
-
 ## Theme: dark mode and Gruvbox accent (HKCU only, no admin needed)
 # Gruvbox bright orange #d65d0e. Registry colors: ABGR DWORDs (0xFF, blue, green, red) for the accent keys,
 # 0xC4 (alpha) then RGB for the DWM colorization keys.
