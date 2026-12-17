@@ -6,11 +6,6 @@
 [user]
 	signingkey = ~/.ssh/id_ed25519.pub
 
-[alias]
-	# https://github.com/caarlos0/git-add-remote
-	add-upstream = !zsh -ic \"add-upstream $*\"
-	add-remote = !zsh -ic \"add-remote $*\"
-
 [commit]
 	gpgsign = true
 
