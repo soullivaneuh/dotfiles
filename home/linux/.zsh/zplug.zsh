@@ -23,7 +23,6 @@ zplug "plugins/history", from:oh-my-zsh
 zplug "plugins/kubectl", from:oh-my-zsh
 zplug "plugins/sudo", from:oh-my-zsh
 
-zplug "caarlos0/git-add-remote", if:"which git"
 zplug "paulirish/git-open", if:"which git"
 zplug "zsh-users/zsh-autosuggestions"
 zplug "zsh-users/zsh-completions"
