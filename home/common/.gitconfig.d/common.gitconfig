@@ -1,0 +1,72 @@
+# Git settings shared by Linux/WSL and Windows. Included by home/linux/.gitconfig and home/windows/.gitconfig, which add
+# what is specific to their environment (and may override what is below, as they include this file first).
+# Keep here only what works with Git for Windows too: no zsh, no dashed commands (git-add), no tool that Windows lacks.
+
+[user]
+	name = Sullivan S.
+	email = soullivaneuh@gmail.com
+
+[alias]
+	amend = commit --amend
+	f = fetch --all --prune --tags --prune-tags
+	st = status
+	df = diff
+	dfc = diff --cached
+	d = diff
+	dc = diff --cached
+	co = checkout
+	ci = commit
+	br = branch
+	t = tag
+	who = shortlog -sne
+	oneline = log --pretty=oneline --abbrev-commit --decorate --graph
+	changes = diff --name-status
+	dic = diff --cached
+	diffstat = diff --stat
+	lc = !git oneline ORIG_HEAD.. --stat --no-merges
+	# The names of the files come from ls-files: "--literal-pathspecs" and "--" keep names like a[1].txt or --all literal.
+	addm = !git ls-files -m -z | xargs -0 git --literal-pathspecs add -- && git status
+	addu = !git ls-files -o --exclude-standard -z | xargs -0 git --literal-pathspecs add -- && git status
+	rmm = !git ls-files -d -z | xargs -0 git --literal-pathspecs rm -- && git status
+	# Adds a remote for a fork: the URL of origin with its owner replaced (https://, ssh:// and git@host:owner/repo forms).
+	# Same behavior as the former zsh plugin caarlos0/git-add-remote, which only knew github.com.
+	# No double quote inside the values: the syntax highlighting of VS Code (grammar of .gitconfig) does not understand \" and
+	# breaks the colors of the whole line, so the variables are not quoted (an owner or a URL has no space).
+	add-remote = "!f() { fork=$1; name=${2:-$1}; case $fork in '') echo 'usage: git add-remote <owner> [<name>]' >&2; return 1;; esac; origin=$(git config --get remote.origin.url) || { echo 'No origin remote. Aborting.' >&2; return 1; }; url=$(git config --get remote.origin.url | sed -E 's#^(([a-z+]+://([^/@]*@)?[^/]+/)|(([^/@]*@)?[^/:]+:))[^/]+/#\\1'$fork'/#'); case $url in $origin) echo 'Cannot build the URL from '$origin'. Aborting.' >&2; return 1;; esac; git remote add $name $url; }; f"
+	add-upstream = "!f() { case $1 in '') echo 'usage: git add-upstream <owner>' >&2; return 1;; esac; git add-remote $1 upstream; }; f"
+
+[color]
+	ui = true
+
+[fetch]
+	prune = true
+
+[push]
+	default = simple
+
+[pull]
+	rebase = false
+
+[init]
+	defaultBranch = main
+
+[tag]
+	# @see https://stackoverflow.com/a/22634649/1731473
+	sort = -v:refname
+
+[core]
+	excludesfile = ~/.gitignore_global
+
+# Verification of the SSH signatures (signing itself is set per environment: it needs a key).
+[gpg]
+	format = ssh
+
+[gpg "ssh"]
+	allowedSignersFile = ~/.gitconfig.d/allowed_signers
+
+# Work repositories. "**/" instead of "~/": Git for Windows sees a WSL repository as //wsl.localhost/<distro>/home/...,
+# which is not below the Windows home.
+[includeIf "gitdir/i:**/p/gitlab.com/sadtem/"]
+	path = ~/.gitconfig.d/sadtem.gitconfig
+[includeIf "gitdir/i:**/p/gitlab.com/sadtem-oss/"]
+	path = ~/.gitconfig.d/sadtem.gitconfig
