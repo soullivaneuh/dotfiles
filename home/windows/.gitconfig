@@ -1,6 +1,11 @@
 # Global git config of Windows (linked as ~\.gitconfig by deploy.ps1). Git for Windows also reads the system config
 # (C:\Program Files\Git\etc\gitconfig), which has the credential helper, autocrlf, LFS...
 
+# Shared settings (identity, aliases, work repositories...): home/common/.gitconfig.d/common.gitconfig.
+# Included first, so that what is below can override it. No commit signing here yet: there is no SSH key on Windows.
+[include]
+	path = ~/.gitconfig.d/common.gitconfig
+
 # Git for Windows refuses a repository owned by another user ("dubious ownership"), and the owner of a WSL folder seen
 # from Windows is never the Windows user. Trust the UNC roots of WSL with "/*" (every repository below them): all the
 # distros, present or future, and their new clones. The Windows disks and the other shares stay protected ("*" would

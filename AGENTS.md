@@ -38,6 +38,7 @@ Images and tags are pinned in the Dockerfiles/`.stack.yml`; bump them explicitly
 
 ## Conventions
 - Editor settings are in `.editorconfig`; keep scripts `sh`-compatible unless they are zsh/bash-specific files.
+- Git config: what is shared by Linux/WSL and Windows is in `home/common/.gitconfig.d/common.gitconfig`, included first by `home/linux/.gitconfig` and `home/windows/.gitconfig`, which keep only what is specific to their environment. The shared file must work with Git for Windows: no zsh, no dashed command (`git-add`), no Linux-only tool, and `**/` rather than `~/` to match a path of `gitdir`.
 
 ## Merge requests
 The general rules (one branch and PR per point, atomic signed commits, body template, merge commit, history review) are in `home/common/.claude/CLAUDE.md` of this repository. It is loaded as the global `~/.claude/CLAUDE.md` only once `make deploy` has linked it: in a clone where it has not run (CI, cloud session), read that file first. The rules are not repeated here, and this section wins if the two ever differ. Specific to this repository:

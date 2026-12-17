@@ -1,0 +1,65 @@
+# Git settings shared by Linux/WSL and Windows. Included by home/linux/.gitconfig and home/windows/.gitconfig, which add
+# what is specific to their environment (and may override what is below, as they include this file first).
+# Keep here only what works with Git for Windows too: no zsh, no dashed commands (git-add), no tool that Windows lacks.
+
+[user]
+	name = Sullivan S.
+	email = soullivaneuh@gmail.com
+
+[alias]
+	amend = commit --amend
+	f = fetch --all --prune --tags --prune-tags
+	st = status
+	df = diff
+	dfc = diff --cached
+	d = diff
+	dc = diff --cached
+	co = checkout
+	ci = commit
+	br = branch
+	t = tag
+	who = shortlog -sne
+	oneline = log --pretty=oneline --abbrev-commit --decorate --graph
+	changes = diff --name-status
+	dic = diff --cached
+	diffstat = diff --stat
+	lc = !git oneline ORIG_HEAD.. --stat --no-merges
+	addm = !git ls-files -m -z | xargs -0 git add && git status
+	addu = !git ls-files -o --exclude-standard -z | xargs -0 git add && git status
+	rmm = !git ls-files -d -z | xargs -0 git rm && git status
+
+[color]
+	ui = true
+
+[fetch]
+	prune = true
+
+[push]
+	default = simple
+
+[pull]
+	rebase = false
+
+[init]
+	defaultBranch = main
+
+[tag]
+	# @see https://stackoverflow.com/a/22634649/1731473
+	sort = -v:refname
+
+[core]
+	excludesfile = ~/.gitignore_global
+
+# Verification of the SSH signatures (signing itself is set per environment: it needs a key).
+[gpg]
+	format = ssh
+
+[gpg "ssh"]
+	allowedSignersFile = ~/.gitconfig.d/allowed_signers
+
+# Work repositories. "**/" instead of "~/": Git for Windows sees a WSL repository as //wsl.localhost/<distro>/home/...,
+# which is not below the Windows home.
+[includeIf "gitdir/i:**/p/gitlab.com/sadtem/"]
+	path = ~/.gitconfig.d/sadtem.gitconfig
+[includeIf "gitdir/i:**/p/gitlab.com/sadtem-oss/"]
+	path = ~/.gitconfig.d/sadtem.gitconfig
