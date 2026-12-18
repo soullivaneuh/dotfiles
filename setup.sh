@@ -76,8 +76,8 @@ if [ ! -d "${HOME}/.tmux/plugins/tpm" ]; then
   git clone https://github.com/tmux-plugins/tpm "${HOME}/.tmux/plugins/tpm"
 fi
 
-# NVM
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
+# NVM, without editing the dot files: .zshrc already loads it.
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | PROFILE=/dev/null bash
 
 # RVM, without editing the dot files: .pathrc and .profile already set it up.
 curl -sSL https://get.rvm.io | bash -s -- --ignore-dotfiles
