@@ -149,10 +149,11 @@ if [ -n "${duplicates}" ] && [ "${action}" = link ]; then
   exit 1
 fi
 
+# First: a dangling link to a directory (the former layout) would make mkdir fail.
+remove_dangling
+
 while IFS= read -r path; do
   "${action}" "${path}"
 done < "${list}"
-
-remove_dangling
 
 [ "${failures}" -eq 0 ]
