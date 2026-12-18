@@ -178,4 +178,9 @@ while IFS= read -r path; do
   "${action}" "${path}"
 done < "${list}"
 
+# ~/p (the projects folder) must exist: deploy.ps1 links %USERPROFILE%\p to it from Windows.
+if [ "${action}" = link ]; then
+  mkdir -p "${HOME}/p" || warn "cannot create ${HOME}/p"
+fi
+
 [ "${failures}" -eq 0 ]
