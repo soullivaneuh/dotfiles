@@ -13,8 +13,8 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
-      - "80:80"
-      - "81:8080"
+      - "127.0.0.1:80:80"
+      - "127.0.0.1:81:8080"
     restart: always
     labels:
       - traefik.http.routers.router.rule=Host(`router.localhost`)
