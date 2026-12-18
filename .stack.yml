@@ -1,13 +1,4 @@
 services:
-  dns:
-    build: .services/dns
-    ports:
-      - "53:53"
-      - "53:53/udp"
-    restart: always
-    labels:
-      - traefik.enable=false
-
   router:
     build: .services/router
     volumes:
