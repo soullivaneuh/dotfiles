@@ -48,3 +48,26 @@ For more information about the available commands:
 ```
 make help
 ```
+
+## WSL: network mode and local web interfaces
+
+The local services stack (`make init`) serves its web interfaces on `*.localhost` (`home.localhost`, `router.localhost`, ...). From a Windows browser they are reached through the `localhost` relay of WSL, so they depend on the WSL network mode, set by `networkingMode` in `C:\Users\<user>\.wslconfig`. That file is not part of this repository: it depends on the machine and its VPN.
+
+| Mode | Outside access under a VPN | Stack from Windows |
+|---|---|---|
+| `nat` (default) | Can be cut by the VPN | Works |
+| `mirrored` | Works | Blocked while the Hyper-V firewall of WSL has its default inbound action to `Block` (changing it needs administrator rights on Windows) |
+| `consomme` | Works | Works |
+
+If WSL has no outside access while connected to a VPN, try `consomme`:
+
+```
+[wsl2]
+networkingMode=consomme
+```
+
+Then run `wsl --shutdown` in PowerShell and reopen WSL. A WSL version that does not know `consomme` falls back to `nat`.
+
+The `router` ports are published on `127.0.0.1` only: Docker's default publication on `[::]` too is not relayed to Windows in `consomme` mode.
+
+Only `consomme` under a VPN has been tested.
