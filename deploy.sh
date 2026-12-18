@@ -111,19 +111,20 @@ unlink_one() {
   fi
 }
 
+# Every directory above a deployed file, ~ excluded, the parents first.
+deployed_dirs() {
+  while IFS= read -r repo; do
+    dir="$(dirname "$(home_path "${repo}")")"
+    while [ "${dir}" != "." ]; do
+      printf '%s\n' "${HOME}/${dir}"
+      dir="$(dirname "${dir}")"
+    done
+  done < "${list}" | sort -u
+}
+
 # Links of the home directory to a file that does not exist anymore.
 remove_dangling() {
-  # Every directory above a deployed file, ~ included.
-  { printf '%s\n' "${HOME}"
-    while IFS= read -r repo; do
-      dir="$(dirname "$(home_path "${repo}")")"
-      while [ "${dir}" != "." ]; do
-        printf '%s\n' "${HOME}/${dir}"
-        dir="$(dirname "${dir}")"
-      done
-    done < "${list}"
-  } |
-    sort -u |
+  { printf '%s\n' "${HOME}"; deployed_dirs; } |
     while IFS= read -r dir; do
       [ -d "${dir}" ] || continue
       in_repo "$(cd "${dir}" && pwd -P)" && continue
