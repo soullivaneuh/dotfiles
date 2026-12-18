@@ -29,6 +29,19 @@ in_repo() {
   return 1
 }
 
+# Print the first of $1 and its parents, below ~, that is a link into the repository.
+repo_link() {
+  candidate="$1"
+  while [ "${candidate}" != "${HOME}" ] && [ "${candidate}" != / ]; do
+    if [ -L "${candidate}" ] && in_repo "$(cd "${candidate}" 2>/dev/null && pwd -P)"; then
+      printf '%s\n' "${candidate}"
+      return 0
+    fi
+    candidate="$(dirname "${candidate}")"
+  done
+  return 1
+}
+
 # The tracked files to link, as paths of the repository (a submodule is one path).
 list_files() {
   for tree in ${HOME_TREES}; do
@@ -48,13 +61,20 @@ link() {
   dst="${HOME}/${path}"
   parent="$(dirname "${dst}")"
 
-  mkdir -p "${parent}" || { warn "cannot create ${parent}"; return; }
-  # A parent that is still a link to a directory of the repository (the former
-  # layout of this script) would make the file a link to itself.
-  if in_repo "$(cd "${parent}" && pwd -P)"; then
-    warn "${parent} is a link into the repository, not linking ${path} (replace it by a real directory)"
+  # A directory is a submodule, without .git until it is checked out.
+  if [ -d "${src}" ] && [ ! -L "${src}" ] && [ ! -e "${src}/.git" ]; then
+    warn "${repo} is not checked out, not linking ${path} (git submodule update --init)"
     return
   fi
+
+  # A parent that is still a link to a directory of the repository (the former
+  # layout of this script) would put the file, and the directories created for
+  # it, in the repository: check before creating anything.
+  if linked="$(repo_link "${parent}")"; then
+    warn "${linked} is a link into the repository, not linking ${path} (replace it by a real directory)"
+    return
+  fi
+  mkdir -p "${parent}" || { warn "cannot create ${parent}"; return; }
 
   if [ -L "${dst}" ]; then
     current="$(readlink "${dst}")"
@@ -63,7 +83,8 @@ link() {
       warn "${dst} is a link to ${current}, leaving it"
       return
     fi
-  elif [ -d "${dst}" ]; then
+  # A directory is left, unless it is the former checkout of a submodule: that one is moved away, like a file.
+  elif [ -d "${dst}" ] && ! { [ -d "${src}" ] && [ -f "${dst}/.git" ]; }; then
     warn "${dst} is a directory, leaving it"
     return
   elif [ -e "${dst}" ]; then
@@ -91,19 +112,39 @@ unlink_one() {
   fi
 }
 
+# Every directory above a deployed file, ~ excluded, the parents first.
+deployed_dirs() {
+  while IFS= read -r repo; do
+    dir="$(dirname "$(home_path "${repo}")")"
+    while [ "${dir}" != "." ]; do
+      printf '%s\n' "${HOME}/${dir}"
+      dir="$(dirname "${dir}")"
+    done
+  done < "${list}" | sort -u
+}
+
+# The former layout linked whole directories (~/.config -> <repository>/.config). What they still hold is the
+# untracked state of the applications, private keys included: move it to the home directory, delete nothing.
+# A failure is reported when linking, as the link is then still there.
+migrate_former_dirs() {
+  deployed_dirs |
+    while IFS= read -r dir; do
+      [ -L "${dir}" ] || continue
+      former="${DOTPATH}/${dir#"${HOME}"/}"
+      [ "$(readlink "${dir}")" = "${former}" ] && [ -d "${former}" ] || continue
+      [ -z "$(git -C "${DOTPATH}" ls-files "${former}")" ] || continue
+      rm "${dir}" || continue
+      if mv "${former}" "${dir}"; then
+        printf 'moved %s to %s\n' "${former}" "${dir}"
+      else
+        [ -e "${dir}" ] || ln -s "${former}" "${dir}"
+      fi
+    done
+}
+
 # Links of the home directory to a file that does not exist anymore.
 remove_dangling() {
-  # Every directory above a deployed file, ~ included.
-  { printf '%s\n' "${HOME}"
-    while IFS= read -r repo; do
-      dir="$(dirname "$(home_path "${repo}")")"
-      while [ "${dir}" != "." ]; do
-        printf '%s\n' "${HOME}/${dir}"
-        dir="$(dirname "${dir}")"
-      done
-    done < "${list}"
-  } |
-    sort -u |
+  { printf '%s\n' "${HOME}"; deployed_dirs; } |
     while IFS= read -r dir; do
       [ -d "${dir}" ] || continue
       in_repo "$(cd "${dir}" && pwd -P)" && continue
@@ -129,10 +170,12 @@ if [ -n "${duplicates}" ] && [ "${action}" = link ]; then
   exit 1
 fi
 
+# First, what the former layout left: the links to directories, then the dangling links (they would make mkdir fail).
+[ "${action}" = link ] && migrate_former_dirs
+remove_dangling
+
 while IFS= read -r path; do
   "${action}" "${path}"
 done < "${list}"
-
-remove_dangling
 
 [ "${failures}" -eq 0 ]
