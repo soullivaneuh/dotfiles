@@ -6,5 +6,6 @@
     }
   },
   "advisorModel": "opus",
-  "theme": "auto"
+  "theme": "auto",
+  "autoUpdatesChannel": "latest"
 }
