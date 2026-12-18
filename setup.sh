@@ -79,8 +79,8 @@ fi
 # NVM
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 
-# RVM
-curl -sSL https://get.rvm.io | bash
+# RVM, without editing the dot files: .pathrc and .profile already set it up.
+curl -sSL https://get.rvm.io | bash -s -- --ignore-dotfiles
 
 # Claude Code
 # @see https://code.claude.com/docs/en/setup
