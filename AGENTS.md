@@ -37,6 +37,11 @@ Compose project `desktop`, started by `init.sh`. Each service in `.services/<nam
 
 Images and tags are pinned in the Dockerfiles/`.stack.yml`; bump them explicitly.
 
+The stack is reached from a Windows browser through the WSL relay of `localhost`, so it depends on the WSL network mode (`networkingMode` in `C:\Users\<user>\.wslconfig`, not tracked: it depends on the machine and its VPN):
+- `router` publishes its ports on `127.0.0.1` only. Docker's default dual-stack publication (`0.0.0.0` and `[::]`) is not relayed to Windows in `consomme` mode (`127.0.0.1` refused, `[::1]` timing out).
+- Under a VPN that blocks the default `nat` mode (no access outside from WSL), `consomme` is the mode that works on the maintainer's machine: outside access through the VPN and the web interfaces reachable from Windows. `mirrored` also gives outside access, but the Hyper-V firewall of WSL (default inbound action `Block`) blocks every Windows to WSL connection, the stack included. Opening it needs administrator rights on Windows.
+- Without a VPN, `nat` is enough. A WSL version that does not know `consomme` falls back to `nat`. The stack was only tested in `consomme`.
+
 ## Conventions
 - Editor settings are in `.editorconfig`; keep scripts `sh`-compatible unless they are zsh/bash-specific files.
 - Everything written on the hosting platform (pull request titles and bodies, issues, review comments and replies) is in English, whatever the language of the conversation with the agent. CodeRabbit reads this file, among others, as a guideline.
