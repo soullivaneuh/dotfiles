@@ -4,7 +4,9 @@
 #   deploy.ps1 -Clean   remove the links created by this script
 #
 # The path of a file below home/<environment>/ is its path in %USERPROFILE%. The trees are
-# home/common (shared with Linux) and home/windows. Symlinks need Developer Mode or an elevated shell.
+# home/common (shared with Linux) and home/windows.
+# Creating symlinks needs an elevated shell (Developer Mode is not enough for Windows PowerShell 5.1).
+#Requires -RunAsAdministrator
 param([switch]$Clean)
 
 Set-StrictMode -Version latest
@@ -67,6 +69,7 @@ foreach ($file in $files) {
     }
 
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
+    $moved = $false
     if ($item -and -not $isLink) {
         if (Test-Path "$destination.back") {
             Write-Warning "$destination exists and so does $destination.back, leaving it"
@@ -74,9 +77,19 @@ foreach ($file in $files) {
             continue
         }
         Move-Item $destination "$destination.back"
+        $moved = $true
         Write-Host "moved $destination to $destination.back"
     }
-    New-Item -ItemType SymbolicLink -Force -Path $destination -Target $file.Source | Out-Null
+    try {
+        New-Item -ItemType SymbolicLink -Force -Path $destination -Target $file.Source | Out-Null
+    } catch {
+        # A file of the user never stays aside without its link.
+        if ($moved) {
+            Move-Item "$destination.back" $destination
+            Write-Host "restored $destination"
+        }
+        throw
+    }
     Write-Host "link $($file.Path)"
 }
 

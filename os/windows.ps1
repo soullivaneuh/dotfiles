@@ -1,3 +1,5 @@
+# Needed by deploy.ps1 (symlinks): stop before anything is installed.
+#Requires -RunAsAdministrator
 Set-StrictMode -Version latest
 # TODO: Exit on failure (set -e like)
 # => https://stackoverflow.com/q/9948517
