@@ -1,6 +1,24 @@
 # Needed by deploy.ps1 (symlinks): stop before anything is installed.
 #Requires -RunAsAdministrator
+# The personal (non-professional) software is in os/windows/personal.ps1, installed only after a confirmation:
+#   windows.ps1               asks (default: no; no question, so no install, when the session is not interactive)
+#   windows.ps1 -Personal     installs it without asking
+#   windows.ps1 -NoPersonal   skips it without asking
+param(
+  [switch]$Personal,
+  [switch]$NoPersonal
+)
 Set-StrictMode -Version latest
+if ($Personal -and $NoPersonal) { throw '-Personal and -NoPersonal exclude each other' }
+# Asked first, so that the rest runs without waiting for an answer.
+$installPersonal = [bool]$Personal
+if (-not $Personal -and -not $NoPersonal) {
+  try {
+    $installPersonal = $Host.UI.PromptForChoice('Personal software', 'Install the personal (non-professional) software too, such as the game platforms?', @('&Yes', '&No'), 1) -eq 0
+  } catch {
+    Write-Host 'Not an interactive session: personal software skipped (use -Personal to install it).'
+  }
+}
 # TODO: Exit on failure (set -e like)
 # => https://stackoverflow.com/q/9948517
 # If not possible, consider using bash script (call winget.exe) with previous manual WSL installation instead?
@@ -88,9 +106,8 @@ $broadcastResult = [UIntPtr]::Zero
 # Windows starts it again by itself, and the Start menu with it. Open File Explorer windows are closed.
 Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
 
-## Game platforms
-winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id EpicGames.EpicGamesLauncher
-winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Valve.Steam
+## Personal software (game platforms...), only when confirmed at the start
+if ($installPersonal) { & (Join-Path $PSScriptRoot 'windows\personal.ps1') }
 
 ## Web browsers
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Google.Chrome
