@@ -48,6 +48,12 @@ link() {
   dst="${HOME}/${path}"
   parent="$(dirname "${dst}")"
 
+  # A directory is a submodule, without .git until it is checked out.
+  if [ -d "${src}" ] && [ ! -L "${src}" ] && [ ! -e "${src}/.git" ]; then
+    warn "${repo} is not checked out, not linking ${path} (git submodule update --init)"
+    return
+  fi
+
   mkdir -p "${parent}" || { warn "cannot create ${parent}"; return; }
   # A parent that is still a link to a directory of the repository (the former
   # layout of this script) would make the file a link to itself.
