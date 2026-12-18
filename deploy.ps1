@@ -3,6 +3,9 @@
 #   deploy.ps1          create the links
 #   deploy.ps1 -Clean   remove the links created by this script
 #
+# Besides the dot files, %USERPROFILE%\p is linked to the ~/p folder of the WSL home the clone lives in (created by deploy.sh).
+# It is skipped when the clone is not in WSL.
+#
 # The path of a file below home/<environment>/ is its path in %USERPROFILE%. The trees are
 # home/common (shared with Linux) and home/windows.
 # From a clone in WSL, run it as \\wsl$\<distribution>\... (\\wsl.localhost\... is in the Internet zone: "not digitally
@@ -60,6 +63,10 @@ if ($duplicates -and -not $Clean) {
     throw "Present in several home trees: $($duplicates.Name -join ', ')"
 }
 
+# ~/p of the WSL home the clone is in, in the form of the path this script was run from (\\wsl$\<distribution>\home\<user>).
+$wslHome = $null
+if ($PSScriptRoot -match '^\\\\wsl(\.localhost|\$)\\[^\\]+\\home\\[^\\]+') { $wslHome = $Matches[0] }
+
 $failures = 0
 foreach ($file in $files) {
     $destination = Get-Destination $file.Path
@@ -98,6 +105,51 @@ foreach ($file in $files) {
         throw
     }
     Write-Host "link $($file.Path)"
+}
+
+# %USERPROFILE%\p -> ~/p in WSL.
+if (-not $wslHome) {
+    Write-Host 'p link skipped: the clone is not under \\wsl$\<distribution>\home\<user>'
+} else {
+    $source = Join-Path $wslHome 'p'
+    $destination = Join-Path $env:USERPROFILE 'p'
+    $item = Get-Item -Force $destination -ErrorAction SilentlyContinue
+    $isLink = $item -and $item.LinkType -eq 'SymbolicLink'
+    if ($Clean) {
+        if ($isLink -and (Get-LinkTarget $item) -eq $source) {
+            # Remove-Item throws a NullReferenceException on a link to a directory (Windows PowerShell 5.1).
+            [System.IO.Directory]::Delete($destination)
+            Write-Host 'unlink p'
+        }
+    } elseif ($isLink -and (Get-LinkTarget $item) -eq $source -and (Test-Path -PathType Container $source)) {
+        Write-Host 'link p (already)'
+    } else {
+        if (-not (Test-Path $source)) {
+            # Created on the Linux side by deploy.sh (make deploy).
+            Write-Warning "$source does not exist, run deploy.sh in WSL first: leaving $destination"
+            $failures++
+        } elseif (Test-Path -PathType Leaf $source) {
+            Write-Warning "$source is a file, not a folder, leaving $destination"
+            $failures++
+        } elseif ($item -and -not $isLink -and (Test-Path "$destination.back")) {
+            Write-Warning "$destination exists and so does $destination.back, leaving it"
+            $failures++
+        } else {
+            $moved = $false
+            if ($item -and -not $isLink) {
+                Move-Item $destination "$destination.back"
+                $moved = $true
+                Write-Host "moved $destination to $destination.back"
+            }
+            try {
+                New-Item -ItemType SymbolicLink -Force -Path $destination -Target $source | Out-Null
+            } catch {
+                if ($moved) { Move-Item "$destination.back" $destination; Write-Host "restored $destination" }
+                throw
+            }
+            Write-Host 'link p'
+        }
+    }
 }
 
 if ($failures -gt 0) { exit 1 }
