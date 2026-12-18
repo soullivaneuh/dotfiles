@@ -1,3 +1,6 @@
+# Aliases shared with Windows PowerShell (m, p...) are in ~/.alias.common (home/common).
+[ -r ~/.alias.common ] && . ~/.alias.common
+
 alias archive="arc archive"
 alias unarchive="arc unarchive"
 alias compress="arc compress"
@@ -6,8 +9,6 @@ alias files="ranger"
 alias f="files"
 alias find="bfs"
 alias https="http --default-scheme=https"
-alias m="make"
-alias p="pwd"
 alias gs="git st && echo && git brv"
 alias gb="g brv"
 alias gt="git tag | head"
