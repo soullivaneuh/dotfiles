@@ -67,6 +67,7 @@ foreach ($file in $files) {
     }
 
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
+    $moved = $false
     if ($item -and -not $isLink) {
         if (Test-Path "$destination.back") {
             Write-Warning "$destination exists and so does $destination.back, leaving it"
@@ -74,9 +75,19 @@ foreach ($file in $files) {
             continue
         }
         Move-Item $destination "$destination.back"
+        $moved = $true
         Write-Host "moved $destination to $destination.back"
     }
-    New-Item -ItemType SymbolicLink -Force -Path $destination -Target $file.Source | Out-Null
+    try {
+        New-Item -ItemType SymbolicLink -Force -Path $destination -Target $file.Source | Out-Null
+    } catch {
+        # A file of the user never stays aside without its link.
+        if ($moved) {
+            Move-Item "$destination.back" $destination
+            Write-Host "restored $destination"
+        }
+        throw
+    }
     Write-Host "link $($file.Path)"
 }
 
