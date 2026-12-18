@@ -83,7 +83,8 @@ link() {
       warn "${dst} is a link to ${current}, leaving it"
       return
     fi
-  elif [ -d "${dst}" ]; then
+  # A directory is left, unless it is the former checkout of a submodule: that one is moved away, like a file.
+  elif [ -d "${dst}" ] && ! { [ -d "${src}" ] && [ -f "${dst}/.git" ]; }; then
     warn "${dst} is a directory, leaving it"
     return
   elif [ -e "${dst}" ]; then
@@ -122,6 +123,25 @@ deployed_dirs() {
   done < "${list}" | sort -u
 }
 
+# The former layout linked whole directories (~/.config -> <repository>/.config). What they still hold is the
+# untracked state of the applications, private keys included: move it to the home directory, delete nothing.
+# A failure is reported when linking, as the link is then still there.
+migrate_former_dirs() {
+  deployed_dirs |
+    while IFS= read -r dir; do
+      [ -L "${dir}" ] || continue
+      former="${DOTPATH}/${dir#"${HOME}"/}"
+      [ "$(readlink "${dir}")" = "${former}" ] && [ -d "${former}" ] || continue
+      [ -z "$(git -C "${DOTPATH}" ls-files "${former}")" ] || continue
+      rm "${dir}" || continue
+      if mv "${former}" "${dir}"; then
+        printf 'moved %s to %s\n' "${former}" "${dir}"
+      else
+        [ -e "${dir}" ] || ln -s "${former}" "${dir}"
+      fi
+    done
+}
+
 # Links of the home directory to a file that does not exist anymore.
 remove_dangling() {
   { printf '%s\n' "${HOME}"; deployed_dirs; } |
@@ -150,7 +170,8 @@ if [ -n "${duplicates}" ] && [ "${action}" = link ]; then
   exit 1
 fi
 
-# First: a dangling link to a directory (the former layout) would make mkdir fail.
+# First, what the former layout left: the links to directories, then the dangling links (they would make mkdir fail).
+[ "${action}" = link ] && migrate_former_dirs
 remove_dangling
 
 while IFS= read -r path; do
