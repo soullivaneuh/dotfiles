@@ -5,6 +5,8 @@
 #
 # The path of a file below home/<environment>/ is its path in %USERPROFILE%. The trees are
 # home/common (shared with Linux) and home/windows.
+# From a clone in WSL, run it as \\wsl$\<distribution>\... (\\wsl.localhost\... is in the Internet zone: "not digitally
+# signed" under RemoteSigned), or with `powershell -ExecutionPolicy Bypass -File`: see AGENTS.md.
 # Creating symlinks needs an elevated shell (Developer Mode is not enough for Windows PowerShell 5.1).
 #Requires -RunAsAdministrator
 param([switch]$Clean)
