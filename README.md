@@ -68,6 +68,8 @@ networkingMode=consomme
 
 Then run `wsl --shutdown` in PowerShell and reopen WSL. A WSL version that does not know `consomme` falls back to `nat`.
 
+`dnsTunneling=true` and `autoProxy=true`, which the `mirrored` setup used, are not needed: both are on by default, and nothing depends on them here (under `consomme`, WSL uses the DNS server of the LAN, not the tunnel; and no HTTP proxy is configured in Windows, so there is nothing to copy). Keep `autoProxy` if your Windows uses an HTTP proxy.
+
 The `router` ports are published on `127.0.0.1` only: Docker's default publication on `[::]` too is not relayed to Windows in `consomme` mode.
 
 Only `consomme` under a VPN has been tested.
