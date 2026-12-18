@@ -13,11 +13,16 @@ Set-StrictMode -Version latest
 $ErrorActionPreference = 'Stop'
 
 $trees = 'common', 'windows'
-# Where a path of a home tree goes: Local AppData may be redirected, so it is not assumed below the profile.
+# Where a path of a home tree goes: Local AppData and Documents may be redirected, so they are not assumed below the profile.
 function Get-Destination([string]$Path) {
     $localAppData = 'AppData\Local\'
     if ($Path.StartsWith($localAppData, [StringComparison]::OrdinalIgnoreCase)) {
         return Join-Path $env:LOCALAPPDATA $Path.Substring($localAppData.Length)
+    }
+    # Documents may be redirected too (OneDrive): the PowerShell profiles live there.
+    $documents = 'Documents\'
+    if ($Path.StartsWith($documents, [StringComparison]::OrdinalIgnoreCase)) {
+        return Join-Path ([Environment]::GetFolderPath('MyDocuments')) $Path.Substring($documents.Length)
     }
     return Join-Path $env:USERPROFILE $Path
 }
