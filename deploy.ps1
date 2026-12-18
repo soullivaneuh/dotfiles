@@ -4,7 +4,9 @@
 #   deploy.ps1 -Clean   remove the links created by this script
 #
 # The path of a file below home/<environment>/ is its path in %USERPROFILE%. The trees are
-# home/common (shared with Linux) and home/windows. Symlinks need Developer Mode or an elevated shell.
+# home/common (shared with Linux) and home/windows.
+# Creating symlinks needs an elevated shell (Developer Mode is not enough for Windows PowerShell 5.1).
+#Requires -RunAsAdministrator
 param([switch]$Clean)
 
 Set-StrictMode -Version latest

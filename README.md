@@ -24,7 +24,7 @@ sh os/linux-desktop.sh
 
 ### Windows
 
-From a PowerShell session, install the applications (via `winget`), then link the dot files of `home/common` and `home/windows` (`deploy.ps1`, which can be run alone; it needs Developer Mode or an elevated shell):
+From a PowerShell session **run as administrator**, install the applications (via `winget`), then link the dot files of `home/common` and `home/windows` (`deploy.ps1`, which can be run alone, as administrator too). Both scripts stop at once in a non-elevated shell:
 
 ```
 .\os\windows.ps1
