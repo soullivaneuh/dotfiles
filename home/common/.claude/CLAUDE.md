@@ -13,7 +13,7 @@
 
 ## Merging a pull request
 
-When the user says "merge" (about a PR), do all of these, in order:
+When the user says "merge" (about a PR), first list the commits of the branch (`git log <target>..<branch>`). If any has the type `review`, **stop**: do nothing (no merge, no branch deletion), tell the user that these temporary commits are still there and name them, and wait. They decide whether to run the history review (skill `mr-history-review`) first or to merge as is; only an explicit answer after the warning allows the merge. Otherwise, do all of these, in order:
 
 1. Merge the PR in the standard way, with a merge commit. Always, never squash nor rebase: the history of the branch stays visible.
 2. Delete the remote branch.
