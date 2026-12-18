@@ -12,7 +12,7 @@ Personal dotfiles for a Debian/Ubuntu machine (also WSL), cloned at `~/p/github.
 - `make update`: `git diff --exit-code` (fails on a dirty tree), `git pull --rebase`, then updates submodules. The first interactive zsh after a reboot runs `make update deploy` by itself (`.zshrc`, lock in `/tmp/$USER/zsh/update.lock`).
 - `make init`: runs `init.sh` (gruvbox xfce4 themes, then `docker compose` pull/build/up of `.stack.yml` as project `desktop`). Needs a running Docker daemon.
 - `make clean` / `sh deploy.sh --clean`: remove the links created by deploy.
-- `sh setup.sh`: full bootstrap of a fresh machine (apt packages, ghq, keybase/GPG, zplug, tpm, nvm, rvm, Claude Code). `os/linux-desktop.sh` and `os/windows.ps1` are the platform-specific extras (provisioning only: nothing under `os/` is linked).
+- `sh setup.sh`: full bootstrap of a fresh machine (apt packages, ghq, keybase/GPG, zplug, tpm, nvm, rvm, Claude Code). `os/linux-desktop.sh` and `os/windows.ps1` are the platform-specific extras (provisioning only: nothing under `os/` is linked). `os/windows.ps1` installs the professional software; the personal one (game platforms) is in `os/windows/personal.ps1` and is installed only after a confirmation (default no) or with `-Personal` (`-NoPersonal` skips the question).
 - `.\deploy.ps1` (Windows, PowerShell): the counterpart of `deploy.sh` for `home/common` and `home/windows`, linked into `%USERPROFILE%` (`-Clean` removes the links). Like `deploy.sh`, it links only the tracked files (it needs `git`, installed by `os/windows.ps1`).
 
 ## Architecture
