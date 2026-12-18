@@ -1,0 +1,6 @@
+# Aliases shared by zsh (Linux/WSL, via ~/.alias) and PowerShell (Windows, via the profile).
+# One line per alias, exactly `alias name="command arguments"`: PowerShell reads this file with a regular
+# expression, so no other syntax (no quote inside, no `&&`, no pipe, no function). A tool that exists on one side
+# only goes to home/linux/.alias instead.
+alias m="make"
+alias p="pwd"
