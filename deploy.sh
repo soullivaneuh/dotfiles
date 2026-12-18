@@ -29,6 +29,19 @@ in_repo() {
   return 1
 }
 
+# Print the first of $1 and its parents, below ~, that is a link into the repository.
+repo_link() {
+  candidate="$1"
+  while [ "${candidate}" != "${HOME}" ] && [ "${candidate}" != / ]; do
+    if [ -L "${candidate}" ] && in_repo "$(cd "${candidate}" 2>/dev/null && pwd -P)"; then
+      printf '%s\n' "${candidate}"
+      return 0
+    fi
+    candidate="$(dirname "${candidate}")"
+  done
+  return 1
+}
+
 # The tracked files to link, as paths of the repository (a submodule is one path).
 list_files() {
   for tree in ${HOME_TREES}; do
@@ -54,13 +67,14 @@ link() {
     return
   fi
 
-  mkdir -p "${parent}" || { warn "cannot create ${parent}"; return; }
   # A parent that is still a link to a directory of the repository (the former
-  # layout of this script) would make the file a link to itself.
-  if in_repo "$(cd "${parent}" && pwd -P)"; then
-    warn "${parent} is a link into the repository, not linking ${path} (replace it by a real directory)"
+  # layout of this script) would put the file, and the directories created for
+  # it, in the repository: check before creating anything.
+  if linked="$(repo_link "${parent}")"; then
+    warn "${linked} is a link into the repository, not linking ${path} (replace it by a real directory)"
     return
   fi
+  mkdir -p "${parent}" || { warn "cannot create ${parent}"; return; }
 
   if [ -L "${dst}" ]; then
     current="$(readlink "${dst}")"
