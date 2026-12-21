@@ -30,6 +30,9 @@ winget install --disable-interactivity --accept-package-agreements --accept-sour
 ## Development
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id GitHub.cli
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Git.Git
+### git-extras (git brv...), installed into Git for Windows by its own script
+& (Join-Path $PSScriptRoot 'windows\git-extras\setup.ps1')
+
 ### Claude Code
 # @see https://code.claude.com/docs/en/setup
 irm https://claude.ai/install.ps1 | iex
