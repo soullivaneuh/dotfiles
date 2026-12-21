@@ -37,6 +37,8 @@ winget install --disable-interactivity --accept-package-agreements --accept-sour
 # and python3.exe (WindowsApps, also in the machine PATH) would otherwise come first and open the Store. By default, winget
 # installs it for the user only, and its folders land after WindowsApps. Needs this elevated session.
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Python.Python.3.13 --custom 'InstallAllUsers=1 PrependPath=1'
+### HTTPie CLI (http, and the https alias), through pip: the winget package is only the desktop application
+& (Join-Path $PSScriptRoot 'windows\httpie\setup.ps1')
 
 ### Claude Code
 # @see https://code.claude.com/docs/en/setup

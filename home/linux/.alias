@@ -8,7 +8,6 @@ alias extract="arc extract"
 alias files="ranger"
 alias f="files"
 alias find="bfs"
-alias https="http --default-scheme=https"
 # Replaces the oh-my-zsh git plugin: only the short "g" is kept, the rest is in git aliases (g st, g ci, g co...).
 alias g="git"
 alias gs="git state"
