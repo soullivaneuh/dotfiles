@@ -1,10 +1,10 @@
 # @see https://github.com/tj/git-extras/blob/main/Installation.md#windows
-# Needs Git for Windows in the PATH, and an elevated session when Git was installed for all users (os/windows.ps1 is).
+# Needs Git for Windows in the PATH, and an elevated session when Git was installed for all users (setup.ps1 is).
 # Idempotent: does nothing when git-extras is already installed.
 Set-StrictMode -Version latest
 $ErrorActionPreference = 'Stop'
 
-# git was probably just installed by os/windows.ps1: refresh the PATH of this session.
+# git was probably just installed by setup.ps1: refresh the PATH of this session.
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
 
 # Without git, the check below would not fail (a missing command leaves the exit code at 0) and git-extras would look installed.
