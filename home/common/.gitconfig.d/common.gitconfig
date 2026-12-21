@@ -14,6 +14,10 @@
 	dfc = diff --cached
 	d = diff
 	dc = diff --cached
+	ds = diff --staged
+	a = add
+	p = push
+	pl = pull
 	co = checkout
 	ci = commit
 	br = branch
