@@ -7,9 +7,13 @@ $ErrorActionPreference = 'Stop'
 # git was probably just installed by os/windows.ps1: refresh the PATH of this session.
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
 
+# Native stderr becomes a terminating error under 'Stop': a missing git-extras is an expected answer here.
 $LASTEXITCODE = 0
+$ErrorActionPreference = 'Continue'
 git extras --version *> $null
-if ($LASTEXITCODE -eq 0) {
+$installed = $LASTEXITCODE -eq 0
+$ErrorActionPreference = 'Stop'
+if ($installed) {
   Write-Host 'git-extras is already installed.'
   return
 }
@@ -23,8 +27,11 @@ try {
   if ($LASTEXITCODE -ne 0) { throw "cannot find the latest tag (exit code $LASTEXITCODE)" }
   git -C $source checkout --quiet $tag
   if ($LASTEXITCODE -ne 0) { throw "git checkout $tag failed (exit code $LASTEXITCODE)" }
-  # install.cmd asks git where it lives (git --exec-path) and installs into that directory.
-  & cmd.exe /c (Join-Path $source 'install.cmd')
+  # install.cmd reads its files from the current directory (a UNC one is refused by cmd.exe, hence the temporary clone) and
+  # installs into the directory that holds libexec\git-core, given here so that it does not guess another one.
+  $archDir = (Resolve-Path (Join-Path (git --exec-path) '..\..')).Path
+  Push-Location $source
+  try { & cmd.exe /c install.cmd "$archDir" } finally { Pop-Location }
   if ($LASTEXITCODE -ne 0) { throw "install.cmd failed (exit code $LASTEXITCODE)" }
 } finally {
   Remove-Item -Recurse -Force $source -ErrorAction SilentlyContinue
