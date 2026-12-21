@@ -49,8 +49,9 @@ $safeDirectory = $PSScriptRoot.Replace('\', '/')
 if ($PSScriptRoot.StartsWith('\\')) { $safeDirectory = "%(prefix)/$safeDirectory" }
 $files = foreach ($tree in $trees) {
     $prefix = "home/$tree/"
+    $global:LASTEXITCODE = 0
     $tracked = git -c "safe.directory=$safeDirectory" -C $PSScriptRoot -c core.quotepath=off ls-files "home/$tree"
-    if ($LASTEXITCODE -ne 0) { throw "git ls-files failed for home/$tree" }
+    if ($global:LASTEXITCODE -ne 0) { throw "git ls-files failed for home/$tree" }
     foreach ($line in $tracked) {
         $path = $line.Substring($prefix.Length).Replace('/', '\')
         [pscustomobject]@{ Source = Join-Path $PSScriptRoot ($line.Replace('/', '\')); Path = $path }
