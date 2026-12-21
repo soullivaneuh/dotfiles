@@ -63,22 +63,22 @@ winget install --disable-interactivity --accept-package-agreements --accept-sour
 # Gruvbox theme: the extension is installed here, and the theme ("Gruvbox Dark Medium") is selected in the user settings,
 # which are kept by Settings Sync (not in the dotfiles). The installer adds code to the PATH: refresh that of this session.
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
-$LASTEXITCODE = 0
+$global:LASTEXITCODE = 0
 code --install-extension jdinhlife.gruvbox
-if ($LASTEXITCODE -ne 0) {
-  Write-Error "Gruvbox extension install failed (exit code $LASTEXITCODE)"
-  exit $LASTEXITCODE
+if ($global:LASTEXITCODE -ne 0) {
+  Write-Error "Gruvbox extension install failed (exit code $global:LASTEXITCODE)"
+  exit $global:LASTEXITCODE
 }
 
 ## Dot files (home/common and home/windows), see deploy.ps1
 # deploy.ps1 needs git, just installed: refresh the PATH of this session.
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
-$LASTEXITCODE = 0
+$global:LASTEXITCODE = 0
 & (Join-Path $PSScriptRoot '..\deploy.ps1')
-if ($LASTEXITCODE -ne 0) {
+if ($global:LASTEXITCODE -ne 0) {
   # Do not go on: the next commands would replace the exit code.
-  Write-Error "deploy.ps1 failed (exit code $LASTEXITCODE)"
-  exit $LASTEXITCODE
+  Write-Error "deploy.ps1 failed (exit code $global:LASTEXITCODE)"
+  exit $global:LASTEXITCODE
 }
 
 ## Theme: dark mode and Gruvbox accent (HKCU only, no admin needed)
