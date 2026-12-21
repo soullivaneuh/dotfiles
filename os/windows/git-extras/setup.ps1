@@ -7,6 +7,11 @@ $ErrorActionPreference = 'Stop'
 # git was probably just installed by os/windows.ps1: refresh the PATH of this session.
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
 
+# Without git, the check below would not fail (a missing command leaves the exit code at 0) and git-extras would look installed.
+if (-not (Get-Command git -CommandType Application -ErrorAction SilentlyContinue)) {
+  throw 'git is required (winget install Git.Git, then open a new PowerShell session)'
+}
+
 # Native stderr becomes a terminating error under 'Stop': a missing git-extras is an expected answer here.
 $global:LASTEXITCODE = 0
 $ErrorActionPreference = 'Continue'
