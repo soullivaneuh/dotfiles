@@ -7,7 +7,5 @@ export GPG_TTY=$(tty)
 git rev-parse --show-toplevel > /dev/null 2>&1
 result=$?
 if test $result = 0; then
-  git status
-  echo
-  git brv
+  git state
 fi

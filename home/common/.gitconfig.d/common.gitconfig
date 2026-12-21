@@ -28,6 +28,8 @@
 	dic = diff --cached
 	diffstat = diff --stat
 	lc = !git oneline ORIG_HEAD.. --stat --no-merges
+	# Global state of the repository: status, then the branches (brv comes from git-extras, installed by os/windows.ps1 on Windows).
+	state = !git status && echo && git brv
 	# The names of the files come from ls-files: "--literal-pathspecs" and "--" keep names like a[1].txt or --all literal.
 	addm = !git ls-files -m -z | xargs -0 git --literal-pathspecs add -- && git status
 	addu = !git ls-files -o --exclude-standard -z | xargs -0 git --literal-pathspecs add -- && git status
