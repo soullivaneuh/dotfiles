@@ -2,5 +2,6 @@
 # One line per alias, exactly `alias name="command arguments"`: PowerShell reads this file with a regular
 # expression, so no other syntax (no quote inside, no `&&`, no pipe, no function). A tool that exists on one side
 # only goes to home/linux/.alias instead.
+alias https="http --default-scheme=https"
 alias m="make"
 alias p="pwd"
