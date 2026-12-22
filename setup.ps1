@@ -13,6 +13,17 @@ param(
 )
 Set-StrictMode -Version latest
 if ($Personal -and $NoPersonal) { throw '-Personal and -NoPersonal exclude each other' }
+. (Join-Path $PSScriptRoot 'os\windows\setup-lib.ps1')
+$global:SetupFailures = @()
+
+# WSL first: the dot files are linked to the clone this script is run from, which must be the permanent one, in WSL. From
+# anywhere else, only install WSL, then stop.
+if ($PSScriptRoot -notmatch '^\\\\wsl(\.localhost|\$)\\[^\\]+\\home\\[^\\]+') {
+  Invoke-SetupStep 'WSL' { & (Join-Path $PSScriptRoot 'os\windows\wsl\setup.ps1') }
+  if ($global:SetupFailures.Count) { exit 1 }
+  Write-Host "`nStopped: this copy of the dotfiles is not in WSL. Once they are cloned there, run the setup.ps1 of that clone, as administrator, then setup.sh in WSL (see the README)." -ForegroundColor Yellow
+  exit 0
+}
 # Asked first, so that the rest runs without waiting for an answer.
 $installPersonal = [bool]$Personal
 if (-not $Personal -and -not $NoPersonal) {
@@ -22,8 +33,6 @@ if (-not $Personal -and -not $NoPersonal) {
     Write-Host 'Not an interactive session: personal software skipped (use -Personal to install it).'
   }
 }
-. (Join-Path $PSScriptRoot 'os\windows\setup-lib.ps1')
-$global:SetupFailures = @()
 # Without winget, nothing can be installed: stop now.
 if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { throw 'winget is required (App Installer, from the Microsoft Store)' }
 
@@ -209,8 +218,6 @@ Invoke-SetupStep 'Notepad++ theme' {
     try { $nppXml.Save($nppWriter) } finally { $nppWriter.Close() }
   }
 }
-
-# TODO: WSL install
 
 if ($global:SetupFailures.Count) {
   Write-Host "`nFailed:" -ForegroundColor Red
