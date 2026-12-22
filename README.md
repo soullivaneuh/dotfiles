@@ -12,7 +12,7 @@ cd ~/p/github.com/soullivaneuh/dotfiles
 sh setup.sh
 ```
 
-`setup.sh` is the entry point of the command line environment. Everything specific to a platform lives in `os/`.
+`setup.sh` is the entry point of the command line environment (`os/linux-desktop.sh` is an extra for a native Linux desktop).
 
 ### Linux desktop (Ubuntu)
 
@@ -24,11 +24,13 @@ sh os/linux-desktop.sh
 
 ### Windows
 
-From a PowerShell session **run as administrator**, install the applications (via `winget`), then link the dot files of `home/common` and `home/windows` (`deploy.ps1`, which can be run alone, as administrator too). Both scripts stop at once in a non-elevated shell:
+`setup.ps1` is the Windows counterpart of `setup.sh`. From a PowerShell session **run as administrator**, it installs the applications (via `winget`, with per-tool steps in `os/windows/<tool>/`) and links the dot files of `home/common` and `home/windows` (`deploy.ps1`, which can be run alone, as administrator too). Both scripts stop at once in a non-elevated shell:
 
 ```
-.\os\windows.ps1
+.\setup.ps1
 ```
+
+The personal software (game platforms) is only installed after a confirmation (default no), which `-Personal` or `-NoPersonal` answers in advance.
 
 ## Update
 

@@ -1,9 +1,12 @@
+# Bootstrap a fresh Windows machine: the counterpart of setup.sh (everything comes in one pack, the per-tool steps are in
+# os/windows/<tool>/). From a clone in WSL, run it as \\wsl$\<distribution>\... or with `powershell -ExecutionPolicy Bypass -File`:
+# see AGENTS.md.
 # Needed by deploy.ps1 (symlinks): stop before anything is installed.
 #Requires -RunAsAdministrator
 # The personal (non-professional) software is in os/windows/personal.ps1, installed only after a confirmation:
-#   windows.ps1               asks (default: no; no question, so no install, when the session is not interactive)
-#   windows.ps1 -Personal     installs it without asking
-#   windows.ps1 -NoPersonal   skips it without asking
+#   setup.ps1               asks (default: no; no question, so no install, when the session is not interactive)
+#   setup.ps1 -Personal     installs it without asking
+#   setup.ps1 -NoPersonal   skips it without asking
 param(
   [switch]$Personal,
   [switch]$NoPersonal
@@ -31,14 +34,14 @@ winget install --disable-interactivity --accept-package-agreements --accept-sour
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id GitHub.cli
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Git.Git
 ### git-extras (git brv...), installed into Git for Windows by its own script
-& (Join-Path $PSScriptRoot 'windows\git-extras\setup.ps1')
+& (Join-Path $PSScriptRoot 'os\windows\git-extras\setup.ps1')
 ### Python
 # For all users (Program Files), with its folders put in front of the machine PATH: the Microsoft Store aliases python.exe
 # and python3.exe (WindowsApps, also in the machine PATH) would otherwise come first and open the Store. By default, winget
 # installs it for the user only, and its folders land after WindowsApps. Needs this elevated session.
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Python.Python.3.13 --custom 'InstallAllUsers=1 PrependPath=1'
 ### HTTPie CLI (http, and the https alias), through pip: the winget package is only the desktop application
-& (Join-Path $PSScriptRoot 'windows\httpie\setup.ps1')
+& (Join-Path $PSScriptRoot 'os\windows\httpie\setup.ps1')
 
 ### Claude Code
 # @see https://code.claude.com/docs/en/setup
@@ -74,7 +77,7 @@ if ($global:LASTEXITCODE -ne 0) {
 # deploy.ps1 needs git, just installed: refresh the PATH of this session.
 $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
 $global:LASTEXITCODE = 0
-& (Join-Path $PSScriptRoot '..\deploy.ps1')
+& (Join-Path $PSScriptRoot 'deploy.ps1')
 if ($global:LASTEXITCODE -ne 0) {
   # Do not go on: the next commands would replace the exit code.
   Write-Error "deploy.ps1 failed (exit code $global:LASTEXITCODE)"
@@ -117,7 +120,7 @@ $broadcastResult = [UIntPtr]::Zero
 Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
 
 ## Personal software (game platforms...), only when confirmed at the start
-if ($installPersonal) { & (Join-Path $PSScriptRoot 'windows\personal.ps1') }
+if ($installPersonal) { & (Join-Path $PSScriptRoot 'os\windows\personal.ps1') }
 
 ## Web browsers
 winget install --disable-interactivity --accept-package-agreements --accept-source-agreements --exact --id Google.Chrome
