@@ -24,11 +24,35 @@ sh os/linux-desktop.sh
 
 ### Windows
 
-`setup.ps1` is the Windows counterpart of `setup.sh`. From a PowerShell session **run as administrator**, it installs the applications (via `winget`, with per-tool steps in `os/windows/<tool>/`) and links the dot files of `home/common` and `home/windows` (`deploy.ps1`, which can be run alone, as administrator too). Both scripts stop at once in a non-elevated shell:
+`setup.ps1` is the Windows counterpart of `setup.sh`: it installs the applications (via `winget`, with per-tool steps in `os/windows/<tool>/`) and links the dot files of `home/common` and `home/windows` (`deploy.ps1`, which can also be run alone). Run both scripts from the clone in WSL, which the dot files are linked to: from anywhere else, `setup.ps1` only installs WSL and stops.
 
-```
-.\setup.ps1
-```
+In PowerShell **as administrator** (with the clone already in WSL, start at step 4):
+
+1. Install WSL and Ubuntu:
+
+   ```
+   powershell -c "irm https://raw.githubusercontent.com/soullivaneuh/dotfiles/master/os/windows/wsl/setup.ps1 | iex"
+   ```
+
+2. Follow the steps it prints, until you are in the Linux shell.
+3. In that shell, clone the repository:
+
+   ```
+   git clone https://github.com/soullivaneuh/dotfiles.git ~/p/github.com/soullivaneuh/dotfiles
+   ```
+
+4. Back in PowerShell, run `setup.ps1` from the clone in WSL:
+
+   ```
+   powershell -ExecutionPolicy Bypass -File '\\wsl$\Ubuntu\home\<user>\p\github.com\soullivaneuh\dotfiles\setup.ps1'
+   ```
+
+5. In the Linux shell, run `setup.sh`. It needs a running Docker, which these steps do not install yet ([#155](https://github.com/soullivaneuh/dotfiles/issues/155)): without it, it stops at `make init`. When it ends, open a new shell: Windows does not need the reboot it asks for.
+
+   ```
+   cd ~/p/github.com/soullivaneuh/dotfiles
+   sh setup.sh
+   ```
 
 The personal software (game platforms) is only installed after a confirmation (default no), which `-Personal` or `-NoPersonal` answers in advance.
 
