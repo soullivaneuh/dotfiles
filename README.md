@@ -51,7 +51,7 @@ In PowerShell **as administrator** (with the clone already in WSL, start at step
    - Docker Desktop is not running: restart Windows if it asks for it, then start it from the Start menu.
    - `docker` is not found: enable `Ubuntu` in Settings > Resources > WSL integration.
    - Permission denied on the socket: run `sudo usermod --append --groups docker "$(whoami)"`, then `wsl --terminate Ubuntu` in PowerShell and open the shell again.
-6. In this shell, run `setup.sh`. When it ends, open a new shell: Windows does not need the reboot it asks for.
+6. In this shell, run `setup.sh`. When it asks for a reboot, run `wsl --terminate Ubuntu` in PowerShell instead, then open a new shell: the Keybase services start with it.
 
    ```
    cd ~/p/github.com/soullivaneuh/dotfiles
