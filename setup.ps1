@@ -21,7 +21,7 @@ $global:SetupFailures = @()
 if ($PSScriptRoot -notmatch '^\\\\wsl(\.localhost|\$)\\[^\\]+\\home\\[^\\]+') {
   Invoke-SetupStep 'WSL' { & (Join-Path $PSScriptRoot 'os\windows\wsl\setup.ps1') }
   if ($global:SetupFailures.Count) { exit 1 }
-  Write-Host "`nStopped: this copy of the dotfiles is not in WSL. Once they are cloned there, run the setup.ps1 of that clone, as administrator, then setup.sh in WSL (see the README)." -ForegroundColor Yellow
+  Write-Host "`nStopped: this copy of the dotfiles is not in WSL. Once they are cloned there, continue with the setup.ps1 of that clone, as administrator (see the README)." -ForegroundColor Yellow
   exit 0
 }
 # Asked first, so that the rest runs without waiting for an answer.
