@@ -12,11 +12,9 @@ cd ~/p/github.com/soullivaneuh/dotfiles
 sh setup.sh
 ```
 
-`setup.sh` is the entry point of the command line environment (`os/linux-desktop.sh` is an extra for a native Linux desktop).
-
 ### Linux desktop (Ubuntu)
 
-Optional: Regolith (i3), fonts, terminals, Chrome, Docker and Podman.
+Optional, after `setup.sh`, on a native Linux desktop (not WSL): Regolith (i3), fonts, terminals, Chrome, Docker and Podman.
 
 ```
 sh os/linux-desktop.sh
@@ -94,7 +92,7 @@ networkingMode=consomme
 
 Then run `wsl --shutdown` in PowerShell and reopen WSL. A WSL version that does not know `consomme` falls back to `nat`.
 
-`dnsTunneling=true` and `autoProxy=true`, which the `mirrored` setup used, are not needed: both are on by default, and nothing depends on them here (under `consomme`, WSL uses the DNS server of the LAN, not the tunnel; and no HTTP proxy is configured in Windows, so there is nothing to copy). Keep `autoProxy` if your Windows uses an HTTP proxy.
+`dnsTunneling` and `autoProxy` need no line in `.wslconfig`: both are [on by default](https://learn.microsoft.com/windows/wsl/wsl-config). Do not turn `autoProxy` off if your Windows uses an HTTP proxy.
 
 The `router` ports are published on `127.0.0.1` only: Docker's default publication on `[::]` too is not relayed to Windows in `consomme` mode.
 
