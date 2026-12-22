@@ -32,6 +32,16 @@ On WSL, if no opener is available (no `xdg-open`/`wslview`), fall back to the Wi
 - Check which opener exists first (`command -v xdg-open wslview explorer.exe`), then run only that one, in its own command, and ignore its exit code.
 - Do not retry after an exit code 1 from `explorer.exe`. Retry only on "command not found" (exit 127).
 
+## Model
+
+Sonnet is the default model, as Opus costs twice as much per token. When running on Sonnet, suggest switching to Opus, and say why, if the task turns out too hard for it, for example:
+- two attempts at the same problem have failed;
+- the change needs a design decision with effects across several files or systems;
+- a mistake would be costly or hard to undo (security, data loss, production);
+- the user asks for a thorough review.
+
+Suggest it before going further, once per task, then wait for the answer: only the user can switch. In a subagent or a non-interactive run, where nobody can answer, carry on and mention it in the report instead. To switch for one session and keep the conversation: close it, run `claude --resume --model opus` in a terminal in the same folder, then select it. `/model` and the VS Code picker save the choice to `~/.claude/settings.json`: if the user switches that way, tell them to switch back afterwards.
+
 ## Language
 
 Always answer the user in French, in the conversation, unless they explicitly ask for another language. This covers replies, questions and reports, including the summary of a code review or of a tool result written in English. It is about what you say to the user in the conversation, and nothing else.
