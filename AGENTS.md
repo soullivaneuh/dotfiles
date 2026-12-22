@@ -29,14 +29,8 @@ The repository holds one home tree per environment under `home/`: `home/common` 
 ### Shell startup chain
 In `home/linux`, `PATH` is defined only in `.pathrc` (POSIX-only), sourced by both `.profile` (login, may run under dash; `.zprofile` is a symlink to it) and `.zshenv` (non-login zsh, e.g. `ssh host cmd`). `.shrc` is sourced by `.zshrc` and, like `.profile`, must stay POSIX-compatible. `.zshrc` loads zplug (`.zsh/zplug.zsh`), then the numbered `.zsh/NN_*.zsh` files, and finally optional machine-local overrides `~/.zshrc.local` and `~/.profile.local` (not tracked). `.zsh/bin` is on `PATH`.
 
-### Local services stack (`.stack.yml` + `.services/`)
-Compose project `desktop`, started by `init.sh`. Each service in `.services/<name>/` has a `Dockerfile` and a `rootfs/` copied into the image:
-- `router`: Traefik with the Docker provider; its `defaultRule` in `traefik.yml` derives hosts: `<service>.localhost` for this project, `<service>.<project>.localhost` for other compose projects, `<container>.c.localhost` for non-compose containers. The Traefik API is on `router.localhost`.
-- `home`: nginx static page (`index.html`, `hosts.js`, `theme.js`) listing the hosts, built from Traefik's routers API, which nginx proxies at `/api/http/routers`. It also proxies `/favicon?host=...` to the `favicon` service.
-- `favicon`: small Python server that resolves a host's icon by fetching its page through the `router` container (only `*.localhost` hosts are ever contacted).
-- `portainer`, `whoami`: stock images.
-
-Images and tags are pinned in the Dockerfiles/`.stack.yml`; bump them explicitly.
+### Local services stack
+Read `.services/AGENTS.md` before changing `.stack.yml` or anything under `.services/`.
 
 ## Conventions
 - Editor settings are in `.editorconfig`; keep scripts `sh`-compatible unless they are zsh/bash-specific files.
