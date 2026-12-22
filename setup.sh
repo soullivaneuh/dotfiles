@@ -2,6 +2,9 @@
 set -e
 . /etc/os-release
 
+# The Keybase services need systemd, but enabling them succeeds without it: stop here instead.
+systemctl --user show-environment > /dev/null
+
 sudo apt-get update
 sudo apt-get dist-upgrade --yes
 # Programation languages
@@ -52,6 +55,8 @@ rm -rf "${ghq_tmp}"
 curl --remote-name https://prerelease.keybase.io/keybase_amd64.deb
 sudo apt-get install --yes ./keybase_amd64.deb
 rm -f keybase_amd64.deb
+# The package only starts its services from the XDG autostart entry of the graphical app, which WSL never runs.
+systemctl --user enable keybase.service kbfs.service
 
 git submodule init
 git submodule update
