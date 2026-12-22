@@ -33,6 +33,10 @@ On WSL, if no opener is available (no `xdg-open`/`wslview`), fall back to the Wi
 - Check which opener exists first (`command -v xdg-open wslview explorer.exe`), then run only that one, in its own command, and ignore its exit code.
 - Do not retry after an exit code 1 from `explorer.exe`. Retry only on "command not found" (exit 127).
 
+## Shell commands
+
+Commands may run in zsh, not bash. Quote every argument that holds a literal `?`, `*` or `[` (`--format='%G?'`, `--include='*.md'`): by default, when such a pattern matches no file, zsh stops with "no matches found", where bash passes the text through.
+
 ## Model
 
 From the least to the most capable, and expensive: Haiku, Sonnet, Opus, Fable. Suggest the next model up, if there is one, when:
