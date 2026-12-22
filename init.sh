@@ -9,7 +9,7 @@ ln --symbolic --force "${DOTPATH}"/home/linux/.gruvbox-contrib/xfce4-terminal/*.
     ${HOME}/.local/share/xfce4/terminal/colorschemes/
 
 if ! docker compose version >/dev/null 2>&1; then
-  echo "Error: docker with the compose plugin is not installed (see os/linux-desktop.sh)." >&2
+  echo "Error: docker with the compose plugin is not available (native Linux: see os/linux-desktop.sh; WSL: see the README)." >&2
   exit 1
 fi
 if ! docker info >/dev/null 2>&1; then

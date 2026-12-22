@@ -21,7 +21,7 @@ $global:SetupFailures = @()
 if ($PSScriptRoot -notmatch '^\\\\wsl(\.localhost|\$)\\[^\\]+\\home\\[^\\]+') {
   Invoke-SetupStep 'WSL' { & (Join-Path $PSScriptRoot 'os\windows\wsl\setup.ps1') }
   if ($global:SetupFailures.Count) { exit 1 }
-  Write-Host "`nStopped: this copy of the dotfiles is not in WSL. Once they are cloned there, run the setup.ps1 of that clone, as administrator, then setup.sh in WSL (see the README)." -ForegroundColor Yellow
+  Write-Host "`nStopped: this copy of the dotfiles is not in WSL. Once they are cloned there, continue with the setup.ps1 of that clone, as administrator (see the README)." -ForegroundColor Yellow
   exit 0
 }
 # Asked first, so that the rest runs without waiting for an answer.
@@ -52,6 +52,11 @@ Invoke-SetupStep 'git-extras' { & (Join-Path $PSScriptRoot 'os\windows\git-extra
 Install-WingetPackage Python.Python.3.13 @('--custom', 'InstallAllUsers=1 PrependPath=1')
 ### HTTPie CLI (http, and the https alias), through pip: the winget package is only the desktop application
 Invoke-SetupStep 'HTTPie' { & (Join-Path $PSScriptRoot 'os\windows\httpie\setup.ps1') }
+
+### Docker Desktop, also used from WSL
+# The winget package accepts its terms (--accept-license): see the README for the paid subscription.
+Install-WingetPackage Docker.DockerDesktop
+Invoke-SetupStep 'Docker Desktop start' { & (Join-Path $PSScriptRoot 'os\windows\docker\setup.ps1') }
 
 ### Claude Code
 # @see https://code.claude.com/docs/en/setup

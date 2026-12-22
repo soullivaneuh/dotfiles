@@ -45,7 +45,13 @@ In PowerShell **as administrator** (with the clone already in WSL, start at step
    powershell -ExecutionPolicy Bypass -File '\\wsl$\Ubuntu\home\<user>\p\github.com\soullivaneuh\dotfiles\setup.ps1'
    ```
 
-5. In the Linux shell, run `setup.sh`. It needs a running Docker, which these steps do not install yet ([#155](https://github.com/soullivaneuh/dotfiles/issues/155)): without it, it stops at `make init`. When it ends, open a new shell: Windows does not need the reboot it asks for.
+   It installs and starts Docker Desktop, and accepts its terms for you: professional use requires a [paid subscription](https://docs.docker.com/desktop/setup/install/windows-install/) in companies of more than 250 employees or $10 million of annual revenue.
+
+5. Open a new Linux shell, where `docker info` must work: `setup.sh` stops at `make init` without a running Docker. If it does not:
+   - Docker Desktop is not running: restart Windows if it asks for it, then start it from the Start menu.
+   - `docker` is not found: enable `Ubuntu` in Settings > Resources > WSL integration.
+   - Permission denied on the socket: run `sudo usermod --append --groups docker "$(whoami)"`, then `wsl --terminate Ubuntu` in PowerShell and open the shell again.
+6. In this shell, run `setup.sh`. When it ends, open a new shell: Windows does not need the reboot it asks for.
 
    ```
    cd ~/p/github.com/soullivaneuh/dotfiles
