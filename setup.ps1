@@ -53,6 +53,11 @@ Install-WingetPackage Python.Python.3.13 @('--custom', 'InstallAllUsers=1 Prepen
 ### HTTPie CLI (http, and the https alias), through pip: the winget package is only the desktop application
 Invoke-SetupStep 'HTTPie' { & (Join-Path $PSScriptRoot 'os\windows\httpie\setup.ps1') }
 
+### Docker Desktop, also used from WSL
+# The winget package accepts its terms (--accept-license): see the README for the paid subscription.
+Install-WingetPackage Docker.DockerDesktop
+Invoke-SetupStep 'Docker Desktop start' { & (Join-Path $PSScriptRoot 'os\windows\docker\setup.ps1') }
+
 ### Claude Code
 # @see https://code.claude.com/docs/en/setup
 # In its own process: the installer calls exit on failure, which would end this script.
