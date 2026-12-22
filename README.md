@@ -67,7 +67,7 @@ make update deploy
 
 `make update` stops if the working tree has local changes. The first interactive zsh shell after a reboot runs both commands by itself.
 
-The files live in one home tree per environment: `home/common` (Linux and Windows), `home/linux` and `home/windows`. On a clone made before this layout, `make deploy` moves the content of the formerly linked directories (`.config`, `.gnupg`, `.vendor`) from the repository to the home directory. The former `.gruvbox-contrib` submodule directory stays at the root as an untracked directory, and `~/.vendor/gruvbox-rofi.back` is the former `gruvbox-rofi` one: both can be removed.
+The files live in one home tree per environment: `home/common` (Linux and Windows), `home/linux` and `home/windows`.
 
 For more information about the available commands:
 
