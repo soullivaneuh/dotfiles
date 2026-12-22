@@ -23,7 +23,6 @@ The repository holds one home tree per environment under `home/`: `home/common` 
 - A new tracked file below `home/common/` or `home/linux/` is linked on the next `make deploy`. What is outside `home/` (Makefile, README, AGENTS.md, CLAUDE.md, the scripts, `.stack.yml`, `.services/`, `os/`, `.gitignore`, `.gitmodules`, `.editorconfig`) is never deployed.
 - Besides the links, `deploy.sh` creates `~/p` (the projects folder) when missing, because `deploy.ps1` links `%USERPROFILE%\p` to it from Windows. `--clean` leaves it in place.
 - An existing real file in `$HOME` is moved to `<file>.back`; links pointing into the repo whose target vanished are removed.
-- A directory linked into the repo by the former layout (`~/.config`, `~/.gnupg`...) is replaced by a real directory: its untracked content is moved to `$HOME`.
 - Only tracked files are deployed, so a new file must be `git add`ed before `make deploy` picks it up.
 
 ### Shell startup chain

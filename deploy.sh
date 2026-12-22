@@ -67,9 +67,9 @@ link() {
     return
   fi
 
-  # A parent that is still a link to a directory of the repository (the former
-  # layout of this script) would put the file, and the directories created for
-  # it, in the repository: check before creating anything.
+  # A parent that is a link to a directory of the repository would put the file,
+  # and the directories created for it, in the repository: check before creating
+  # anything.
   if linked="$(repo_link "${parent}")"; then
     warn "${linked} is a link into the repository, not linking ${path} (replace it by a real directory)"
     return
@@ -83,8 +83,7 @@ link() {
       warn "${dst} is a link to ${current}, leaving it"
       return
     fi
-  # A directory is left, unless it is the former checkout of a submodule: that one is moved away, like a file.
-  elif [ -d "${dst}" ] && ! { [ -d "${src}" ] && [ -f "${dst}/.git" ]; }; then
+  elif [ -d "${dst}" ]; then
     warn "${dst} is a directory, leaving it"
     return
   elif [ -e "${dst}" ]; then
@@ -104,11 +103,8 @@ unlink_one() {
   repo="$1"
   path="$(home_path "${repo}")"
   dst="${HOME}/${path}"
-  # The former layout linked the file from the root of the repository.
-  if [ -L "${dst}" ]; then
-    case "$(readlink "${dst}")" in
-      "${DOTPATH}/${repo}" | "${DOTPATH}/${path}") rm "${dst}" && printf 'unlink %s\n' "${path}" ;;
-    esac
+  if [ -L "${dst}" ] && [ "$(readlink "${dst}")" = "${DOTPATH}/${repo}" ]; then
+    rm "${dst}" && printf 'unlink %s\n' "${path}"
   fi
 }
 
@@ -121,25 +117,6 @@ deployed_dirs() {
       dir="$(dirname "${dir}")"
     done
   done < "${list}" | sort -u
-}
-
-# The former layout linked whole directories (~/.config -> <repository>/.config). What they still hold is the
-# untracked state of the applications, private keys included: move it to the home directory, delete nothing.
-# A failure is reported when linking, as the link is then still there.
-migrate_former_dirs() {
-  deployed_dirs |
-    while IFS= read -r dir; do
-      [ -L "${dir}" ] || continue
-      former="${DOTPATH}/${dir#"${HOME}"/}"
-      [ "$(readlink "${dir}")" = "${former}" ] && [ -d "${former}" ] || continue
-      [ -z "$(git -C "${DOTPATH}" ls-files "${former}")" ] || continue
-      rm "${dir}" || continue
-      if mv "${former}" "${dir}"; then
-        printf 'moved %s to %s\n' "${former}" "${dir}"
-      else
-        [ -e "${dir}" ] || ln -s "${former}" "${dir}"
-      fi
-    done
 }
 
 # Links of the home directory to a file that does not exist anymore.
@@ -170,8 +147,7 @@ if [ -n "${duplicates}" ] && [ "${action}" = link ]; then
   exit 1
 fi
 
-# First, what the former layout left: the links to directories, then the dangling links (they would make mkdir fail).
-[ "${action}" = link ] && migrate_former_dirs
+# Before linking: a dangling link in place of a directory would make mkdir fail.
 remove_dangling
 
 while IFS= read -r path; do
