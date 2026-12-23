@@ -2,9 +2,13 @@
 # (C:\Program Files\Git\etc\gitconfig), which has the credential helper, autocrlf, LFS...
 
 # Shared settings (identity, aliases, work repositories...): home/common/.gitconfig.d/common.gitconfig.
-# Included first, so that what is below can override it. No commit signing here yet: there is no SSH key on Windows.
+# Included first, so that what is below can override it.
 [include]
 	path = ~/.gitconfig.d/common.gitconfig
+
+# The signing key stays in WSL: see ssh-sign.sh.
+[gpg "ssh"]
+	program = ~/.gitconfig.d/ssh-sign.sh
 
 # Git for Windows refuses a repository owned by another user ("dubious ownership"), and the owner of a WSL folder seen
 # from Windows is never the Windows user. Trust the UNC roots of WSL with "/*" (every repository below them): all the
