@@ -5,3 +5,14 @@
 alias https="http --default-scheme=https"
 alias m="make"
 alias p="pwd"
+# Replaces the oh-my-zsh git plugin: only the short "g" is kept, the rest is in git aliases (g st, g ci, g co...).
+alias g="git"
+alias gd="git d"
+alias gp="git p"
+alias gs="git state"
+alias gb="git brv"
+alias gt="git tags"
+# The ones really used among those of the oh-my-zsh docker-compose plugin, which still defines the others in zsh.
+alias dcb="docker compose build"
+alias dce="docker compose exec"
+alias dcr="docker compose run"

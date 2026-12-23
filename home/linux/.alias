@@ -1,4 +1,5 @@
-# Aliases shared with Windows PowerShell (m, p...) are in ~/.alias.common (home/common).
+# Aliases shared with Windows PowerShell (g, m, p...) are in ~/.alias.common (home/common). Here: tools that Windows lacks, or
+# that take other options there.
 [ -r ~/.alias.common ] && . ~/.alias.common
 
 alias archive="arc archive"
@@ -8,11 +9,8 @@ alias extract="arc extract"
 alias files="ranger"
 alias f="files"
 alias find="bfs"
-# Replaces the oh-my-zsh git plugin: only the short "g" is kept, the rest is in git aliases (g st, g ci, g co...).
-alias g="git"
-alias gd="git d"
-alias gp="git p"
-alias gs="git state"
-alias gb="git brv"
-alias gt="git tag | head"
+# Override those of oh-my-zsh (this file is read after zplug). Windows counterparts: the PowerShell profile.
+alias la="ls -lAh"
+alias l="ls -lah"
+alias lsa="l"
 alias my_ip="ip route get 8.8.8.8 | sed -n '/src/{s/.*src *\([^ ]*\).*/\1/p;q}'"
