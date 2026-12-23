@@ -23,6 +23,8 @@
 	ci = commit
 	br = branch
 	t = tag
+	# The latest tags, 10 by default: `git tags --count=3` for another number. No pipe to head, which would hide a failure.
+	tags = for-each-ref --count=10 --sort=-v:refname --format=%(refname:strip=2) refs/tags
 	who = shortlog -sne
 	oneline = log --pretty=oneline --abbrev-commit --decorate --graph
 	changes = diff --name-status
