@@ -15,4 +15,8 @@ alias gp="git p"
 alias gs="git state"
 alias gb="git brv"
 alias gt="git tags"
+# Override those of oh-my-zsh (this file is read after zplug). Windows counterparts: the PowerShell profile.
+alias la="ls -lAh"
+alias l="ls -lah"
+alias lsa="l"
 alias my_ip="ip route get 8.8.8.8 | sed -n '/src/{s/.*src *\([^ ]*\).*/\1/p;q}'"

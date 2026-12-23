@@ -33,3 +33,12 @@ if (Test-Path $sharedAliases) {
     }
 }
 Remove-Variable sharedAliases, autoLoading, line, name, existing, command, leading -ErrorAction SilentlyContinue
+
+# `ll` of zsh (`ls -lh`): not shared, as `ls` is Get-ChildItem here and does not take the options of the Linux one. Files with
+# the Hidden attribute need `ll -Force`; dot files are always listed, as they are not hidden on Windows.
+Set-Alias -Name ll -Value Get-ChildItem -Scope Global
+# `la`, `l` and `lsa` of zsh (home/linux/.alias) add the hidden files. All the same here: there is no `.` nor `..` to leave out.
+# -Force is a parameter so that `la -Force` does not give it twice.
+function global:la { param([switch]$Force = $true) Get-ChildItem -Force:$Force @args }
+Set-Alias -Name l -Value la -Scope Global
+Set-Alias -Name lsa -Value la -Scope Global
