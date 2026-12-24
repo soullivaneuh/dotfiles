@@ -24,6 +24,8 @@ sh os/linux-desktop.sh
 
 `setup.ps1` is the Windows counterpart of `setup.sh`: it installs the applications (via `winget`, with per-tool steps in `os/windows/<tool>/`) and links the dot files of `home/common` and `home/windows` (`deploy.ps1`, which can also be run alone). Run both scripts from the clone in WSL, which the dot files are linked to: from anywhere else, `setup.ps1` only installs WSL and stops.
 
+`deploy.ps1` also makes Claude Code share its sessions and memory between Windows and WSL for the projects that live in WSL. A project is known once Claude Code was started in it: for a new one, close Claude Code on Windows and run `os\windows\claude\link-projects.ps1`.
+
 In PowerShell **as administrator** (with the clone already in WSL, start at step 4):
 
 1. Install WSL and Ubuntu:

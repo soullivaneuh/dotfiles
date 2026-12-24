@@ -4,7 +4,8 @@
 #   deploy.ps1 -Clean   remove the links created by this script
 #
 # Besides the dot files, %USERPROFILE%\p is linked to the ~/p folder of the WSL home the clone lives in (created by deploy.sh).
-# It is skipped when the clone is not in WSL.
+# The Claude Code projects of the WSL folders are shared too (os/windows/claude/link-projects.ps1).
+# Both are skipped when the clone is not in WSL.
 #
 # The path of a file below home/<environment>/ is its path in %USERPROFILE%. The trees are
 # home/common (shared with Linux) and home/windows.
@@ -150,6 +151,16 @@ if (-not $wslHome) {
             }
             Write-Host 'link p'
         }
+    }
+}
+
+# Claude Code projects of the WSL folders -> the ones of WSL.
+if ($wslHome) {
+    try {
+        & (Join-Path $PSScriptRoot 'os\windows\claude\link-projects.ps1') -WslHome $wslHome -Clean:$Clean
+    } catch {
+        Write-Warning "$_"
+        $failures++
     }
 }
 
