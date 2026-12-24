@@ -103,3 +103,16 @@ Then run `wsl --shutdown` in PowerShell and reopen WSL. A WSL version that does 
 The `router` ports are published on `127.0.0.1` only: Docker's default publication on `[::]` too is not relayed to Windows in `consomme` mode.
 
 Only `consomme` under a VPN has been tested.
+
+## WSL: Claude Code
+
+Claude Code names a project (its sessions and its memory) after the path of the folder, and Windows and WSL each have their own store: nothing is shared between them. For a project in WSL, use only one of the two, the one of the system the project is built on:
+
+- **Built on Linux**: `claude` from a WSL shell, or VS Code connected to WSL.
+- **Built on Windows** (Delphi, for example): Claude Code of Windows, in `\\wsl.localhost\Ubuntu\home\<user>\p\...`. From a WSL shell, run `claude.exe` in the folder of the project: it opens the same Claude project.
+
+On Windows, always use the `\\wsl.localhost\...` path: the same folder opened through `\\wsl$\...` or `%USERPROFILE%\p` is another Claude project. This was tested with the command line only, not with the VS Code extension on Windows.
+
+What both sides must know goes in the `CLAUDE.md` or `AGENTS.md` of the project, not in the memory of Claude Code. When a project has both files, `CLAUDE.md` must import the other one with a line `@AGENTS.md`: otherwise Claude Code [only reads `CLAUDE.md`](https://code.claude.com/docs/en/memory#agents-md).
+
+Do not link one store to the other: Claude Code does not fully support linked project folders ([#103](https://github.com/soullivaneuh/dotfiles/issues/103)).
