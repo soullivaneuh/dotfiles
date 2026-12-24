@@ -2,7 +2,6 @@ source ~/.shrc
 
 # Interactive settings, read by oh-my-zsh and the zplug plugins when they load.
 HYPHEN_INSENSITIVE="true"
-HIST_STAMPS="yyyy-mm-dd"
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=10'
 
 export EMOJI_CLI_KEYBIND="^e"

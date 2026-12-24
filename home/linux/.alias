@@ -9,8 +9,13 @@ alias extract="arc extract"
 alias files="ranger"
 alias f="files"
 alias find="bfs"
-# Override those of oh-my-zsh (this file is read after zplug). Windows counterparts: the PowerShell profile.
+# `ls` and `grep` are the programs, with colors. `grep -r` skips the folders of the tools.
+alias ls="ls --color=auto"
+alias grep="grep --color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn,.idea,.tox,.venv,venv}"
+# Windows counterparts: the PowerShell profile.
+alias ll="ls -lh"
 alias la="ls -lAh"
 alias l="ls -lah"
 alias lsa="l"
 alias my_ip="ip route get 8.8.8.8 | sed -n '/src/{s/.*src *\([^ ]*\).*/\1/p;q}'"
+alias h="history"
